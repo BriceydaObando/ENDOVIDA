@@ -1336,7 +1336,7 @@ td form {
 }
 
 /* =====================================
-   MÃ“DULO DE USUARIOS - ENDOVIDA
+   MÓDULO DE USUARIOS - ENDOVIDA
 ===================================== */
 
 .modulo-usuarios {
@@ -1347,30 +1347,30 @@ td form {
     border-radius: 20px;
     background:
         linear-gradient(
-            rgba(239, 248, 243, 0.88),
-            rgba(239, 248, 243, 0.91)
+            rgba(239, 248, 243, 0.48),
+            rgba(239, 248, 243, 0.56)
         ),
         url("../images/portada-endovida.png")
-        center / cover no-repeat;
+        center / contain no-repeat;
 }
 
 .modulo-usuarios .titulo-modulo {
-    padding: 18px;
+    padding: 12px;
     margin-bottom: 20px;
     border-radius: 15px;
-    background: rgba(255, 255, 255, 0.86);
+    background: rgba(255, 255, 255, 0.48);
     text-align: center;
 }
 
 .modulo-usuarios .panel-formulario,
 .modulo-usuarios .panel-tabla {
-    padding: 22px;
+    padding: 14px;
     margin-bottom: 20px;
     border: 1px solid rgba(216, 233, 222, 0.9);
     border-radius: 16px;
-    background: rgba(255, 255, 255, 0.94);
-    box-shadow: 0 5px 18px rgba(34, 91, 76, 0.10);
-    backdrop-filter: blur(5px);
+    background: rgba(255, 255, 255, 0.32);
+    box-shadow: 0 3px 12px rgba(34, 91, 76, 0.08);
+    backdrop-filter: blur(2px);
 }
 
 .modulo-usuarios .mensaje-usuarios {
@@ -1393,46 +1393,6 @@ td form {
     .modulo-usuarios .panel-formulario,
     .modulo-usuarios .panel-tabla {
         padding: 14px;
-    }
-}
-/* AJUSTE DE IMAGEN COMPLETA EN LA PORTADA */
-
-.portada-decoracion.imagen-portada {
-    flex: 1 1 50%;
-    width: 50%;
-    max-width: 560px;
-    min-width: 0;
-    height: auto;
-    min-height: 0;
-    padding: 0;
-    overflow: visible;
-    background: transparent;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.imagen-portada img {
-    display: block;
-    width: 100%;
-    max-width: 560px;
-    height: auto;
-    max-height: none;
-    object-fit: contain;
-    object-position: center;
-    border-radius: 16px;
-}
-
-@media (max-width: 760px) {
-    .portada-decoracion.imagen-portada {
-        width: 100%;
-        max-width: 100%;
-        flex: 1 1 100%;
-    }
-
-    .imagen-portada img {
-        width: 100%;
-        max-width: 100%;
     }
 }
 
