@@ -1,4 +1,4 @@
-/* CONFIGURACIÓN GENERAL */
+﻿/* CONFIGURACIÃ“N GENERAL */
 * {
     box-sizing: border-box;
 }
@@ -11,7 +11,7 @@ body {
     color: #333333;
 }
 
-/* MENÚ DE NAVEGACIÓN */
+/* MENÃš DE NAVEGACIÃ“N */
 nav {
     background-color: #ffffff;
     padding: 20px;
@@ -40,7 +40,7 @@ main {
     text-align: center;
 }
 
-/* TÍTULOS */
+/* TÃTULOS */
 h1 {
     color: #587b83;
     font-size: 38px;
@@ -52,13 +52,13 @@ h2 {
     font-weight: normal;
 }
 
-/* PÁRRAFOS */
+/* PÃRRAFOS */
 p {
     color: #666666;
     line-height: 1.7;
 }
 
-/* BOTONES: primera mejora visual de Gestión de usuarios */
+/* BOTONES: primera mejora visual de GestiÃ³n de usuarios */
 .boton,
 button {
     display: inline-block;
@@ -99,7 +99,7 @@ button:not(.boton-peligro):hover {
 
 
 /* =====================================
-   DISEÑO GENERAL DE ENDOVIDA
+   DISEÃ‘O GENERAL DE ENDOVIDA
 ===================================== */
 
 body {
@@ -168,7 +168,7 @@ body {
 }
 
 /* =====================================
-   MENÚ DE NAVEGACIÓN
+   MENÃš DE NAVEGACIÃ“N
 ===================================== */
 
 .encabezado nav.menu-principal {
@@ -217,7 +217,7 @@ body {
 }
 
 /* =====================================
-   ADAPTACIÓN A CELULARES
+   ADAPTACIÃ“N A CELULARES
 ===================================== */
 
 @media (max-width: 760px) {
@@ -359,7 +359,7 @@ p {
 }
 
 /* =====================================
-   PANTALLAS PEQUEÑAS
+   PANTALLAS PEQUEÃ‘AS
 ===================================== */
 
 @media (max-width: 600px) {
@@ -562,7 +562,7 @@ p {
     font-size: 13px;
 }
 
-/* ADAPTACIÓN A CELULARES */
+/* ADAPTACIÃ“N A CELULARES */
 
 @media (max-width: 760px) {
 
@@ -592,7 +592,7 @@ p {
 
 
 /* =====================================
-   MÓDULO DE PACIENTES
+   MÃ“DULO DE PACIENTES
 ===================================== */
 
 .titulo-modulo {
@@ -679,7 +679,7 @@ p {
 
 /* =====================================
    NUEVA APARIENCIA ENDOVIDA
-   FONDO VERDE SUAVE Y DISEÑO ELEGANTE
+   FONDO VERDE SUAVE Y DISEÃ‘O ELEGANTE
 ===================================== */
 
 body {
@@ -734,7 +734,7 @@ main.contenido-principal {
     text-align: left;
 }
 
-/* TÍTULOS */
+/* TÃTULOS */
 
 h1, h2, h3 {
     color: #205e53;
@@ -843,7 +843,7 @@ tr:hover td {
     background: linear-gradient(145deg, #205e53, #398b78);
 }
 
-/* ADAPTACIÓN A PANTALLAS PEQUEÑAS */
+/* ADAPTACIÃ“N A PANTALLAS PEQUEÃ‘AS */
 
 @media (max-width: 760px) {
     main.contenido-principal {
@@ -852,7 +852,7 @@ tr:hover td {
     }
 }
 
-/* FORMULARIOS PEQUEÑOS DENTRO DE TABLAS */
+/* FORMULARIOS PEQUEÃ‘OS DENTRO DE TABLAS */
 
 td form {
     max-width: none;
@@ -984,7 +984,7 @@ td form {
     padding: 11px 25px;
 }
 
-/* MÓDULOS */
+/* MÃ“DULOS */
 
 .funciones-portada {
     padding: 16px 20px;
@@ -1045,7 +1045,7 @@ td form {
     font-size: 12px;
 }
 
-/* ADAPTACIÓN A CELULARES */
+/* ADAPTACIÃ“N A CELULARES */
 
 @media (max-width: 760px) {
 
@@ -1099,11 +1099,11 @@ td form {
            rgba(239, 248, 243, 0.88),
            rgba(239, 248, 243, 0.91)
         ),
-        url("../images/portada-endovida.png.png")
+        url("../images/portada-endovida.png")
         center / cover no-repeat;
 }
 
-/* Título del módulo */
+/* TÃ­tulo del mÃ³dulo */
 .modulo-pacientes .titulo-modulo {
     padding: 18px;
     margin-bottom: 20px;
@@ -1129,7 +1129,7 @@ td form {
     background-color: rgba(255, 255, 255, 0.96);
 }
 
-/* Adaptación a pantallas pequeñas */
+/* AdaptaciÃ³n a pantallas pequeÃ±as */
 @media (max-width: 760px) {
     .modulo-pacientes {
         padding: 12px;
@@ -1142,7 +1142,7 @@ td form {
 }
 
 /* =====================================
-   MÓDULO DE SEGUIMIENTO - ENDOVIDA
+   MÃ“DULO DE SEGUIMIENTO - ENDOVIDA
 ===================================== */
 
 .modulo-seguimiento {
@@ -1156,7 +1156,7 @@ td form {
             rgba(239, 248, 243, 0.88),
             rgba(239, 248, 243, 0.91)
         ),
-        url("../images/portada-endovida.png.png")
+        url("../images/portada-endovida.png")
         center / cover no-repeat;
 }
 
@@ -1239,7 +1239,7 @@ td form {
 }
 
 /* =====================================
-   MÓDULO DE REPORTES - ENDOVIDA
+   MÃ“DULO DE REPORTES - ENDOVIDA
 ===================================== */
 
 .modulo-reportes {
@@ -1253,7 +1253,7 @@ td form {
             rgba(239, 248, 243, 0.88),
             rgba(239, 248, 243, 0.91)
         ),
-        url("../images/portada-endovida.png.png")
+        url("../images/portada-endovida.png")
         center / cover no-repeat;
 }
 
@@ -1336,7 +1336,7 @@ td form {
 }
 
 /* =====================================
-   MÓDULO DE USUARIOS - ENDOVIDA
+   MÃ“DULO DE USUARIOS - ENDOVIDA
 ===================================== */
 
 .modulo-usuarios {
@@ -1350,7 +1350,7 @@ td form {
             rgba(239, 248, 243, 0.88),
             rgba(239, 248, 243, 0.91)
         ),
-        url("../images/portada-endovida.png.png")
+        url("../images/portada-endovida.png")
         center / cover no-repeat;
 }
 
@@ -1570,3 +1570,4 @@ td form {
         font-size: 23px;
     }
 }
+
