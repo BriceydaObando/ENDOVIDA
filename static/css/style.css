@@ -1096,8 +1096,8 @@ td form {
     border-radius: 20px;
     background:
         linear-gradient(
-           rgba(239, 248, 243, 0.88),
-           rgba(239, 248, 243, 0.91)
+           rgba(239, 248, 243, 0.48),
+           rgba(239, 248, 243, 0.56)
         ),
         url("../images/portada-endovida.png")
         center / contain no-repeat;
@@ -1108,7 +1108,7 @@ td form {
     padding: 18px;
     margin-bottom: 20px;
     border-radius: 15px;
-    background: rgba(255, 255, 255, 0.86);
+    background: rgba(255, 255, 255, 0.72);
     text-align: center;
 }
 
@@ -1119,7 +1119,7 @@ td form {
     margin-bottom: 20px;
     border: 1px solid rgba(216, 233, 222, 0.9);
     border-radius: 16px;
-    background: rgba(255, 255, 255, 0.92);
+    background: rgba(255, 255, 255, 0.72);
     box-shadow: 0 5px 18px rgba(34, 91, 76, 0.10);
     backdrop-filter: blur(5px);
 }
@@ -1153,8 +1153,8 @@ td form {
     border-radius: 20px;
     background:
         linear-gradient(
-            rgba(239, 248, 243, 0.88),
-            rgba(239, 248, 243, 0.91)
+            rgba(239, 248, 243, 0.48),
+            rgba(239, 248, 243, 0.56)
         ),
         url("../images/portada-endovida.png")
         center / contain no-repeat;
@@ -1164,7 +1164,7 @@ td form {
     padding: 18px;
     margin-bottom: 20px;
     border-radius: 15px;
-    background: rgba(255, 255, 255, 0.86);
+    background: rgba(255, 255, 255, 0.72);
     text-align: center;
 }
 
@@ -1174,7 +1174,7 @@ td form {
     margin-bottom: 20px;
     border: 1px solid rgba(216, 233, 222, 0.9);
     border-radius: 16px;
-    background: rgba(255, 255, 255, 0.94);
+    background: rgba(255, 255, 255, 0.72);
     box-shadow: 0 5px 18px rgba(34, 91, 76, 0.10);
     backdrop-filter: blur(5px);
 }
@@ -1250,8 +1250,8 @@ td form {
     border-radius: 20px;
     background:
         linear-gradient(
-            rgba(239, 248, 243, 0.88),
-            rgba(239, 248, 243, 0.91)
+            rgba(239, 248, 243, 0.48),
+            rgba(239, 248, 243, 0.56)
         ),
         url("../images/portada-endovida.png")
         center / contain no-repeat;
@@ -1261,7 +1261,7 @@ td form {
     padding: 18px;
     margin-bottom: 20px;
     border-radius: 15px;
-    background: rgba(255, 255, 255, 0.86);
+    background: rgba(255, 255, 255, 0.72);
     text-align: center;
 }
 
@@ -1271,7 +1271,7 @@ td form {
     margin-bottom: 20px;
     border: 1px solid rgba(216, 233, 222, 0.9);
     border-radius: 16px;
-    background: rgba(255, 255, 255, 0.94);
+    background: rgba(255, 255, 255, 0.72);
     box-shadow: 0 5px 18px rgba(34, 91, 76, 0.10);
     backdrop-filter: blur(5px);
 }
@@ -1569,6 +1569,57 @@ td form {
     .portada-bienvenida h1 {
         font-size: 23px;
     }
+}
+/* =====================================
+   AJUSTE VISUAL DE PANELES - ENDOVIDA
+   Pacientes, Seguimiento y Reportes
+===================================== */
+
+.modulo-pacientes .panel-formulario,
+.modulo-pacientes .panel-tabla,
+.modulo-seguimiento .panel-formulario,
+.modulo-seguimiento .panel-tabla,
+.modulo-reportes .panel-formulario,
+.modulo-reportes .panel-tabla {
+    padding: 14px;
+    background: rgba(255, 255, 255, 0.32);
+    box-shadow: 0 3px 12px rgba(34, 91, 76, 0.08);
+    backdrop-filter: blur(2px);
+}
+
+.modulo-pacientes .titulo-modulo,
+.modulo-seguimiento .titulo-modulo,
+.modulo-reportes .titulo-modulo {
+    background: rgba(255, 255, 255, 0.48);
+    padding: 12px;
+}
+
+.modulo-pacientes .formulario-pacientes,
+.modulo-seguimiento .formulario-seguimiento,
+.modulo-reportes .formulario-reportes {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    padding: 0;
+}
+
+.modulo-pacientes .campo-paciente input,
+.modulo-seguimiento .campo-seguimiento input,
+.modulo-seguimiento .campo-seguimiento select,
+.modulo-seguimiento .campo-seguimiento textarea,
+.modulo-reportes .campo-reporte input,
+.modulo-reportes .campo-reporte select,
+.modulo-reportes .campo-reporte textarea {
+    background: rgba(255, 255, 255, 0.94);
+}
+
+.modulo-pacientes .panel-formulario h2,
+.modulo-pacientes .panel-tabla h2,
+.modulo-seguimiento .panel-formulario h2,
+.modulo-seguimiento .panel-tabla h2,
+.modulo-reportes .panel-formulario h2,
+.modulo-reportes .panel-tabla h2 {
+    font-size: 19px;
 }
 
 
