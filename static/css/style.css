@@ -1100,7 +1100,7 @@ td form {
            rgba(239, 248, 243, 0.91)
         ),
         url("../images/portada-endovida.png")
-        center / cover no-repeat;
+        center / contain no-repeat;
 }
 
 /* TÃ­tulo del mÃ³dulo */
@@ -1157,7 +1157,7 @@ td form {
             rgba(239, 248, 243, 0.91)
         ),
         url("../images/portada-endovida.png")
-        center / cover no-repeat;
+        center / contain no-repeat;
 }
 
 .modulo-seguimiento .titulo-modulo {
@@ -1254,7 +1254,7 @@ td form {
             rgba(239, 248, 243, 0.91)
         ),
         url("../images/portada-endovida.png")
-        center / cover no-repeat;
+        center / contain no-repeat;
 }
 
 .modulo-reportes .titulo-modulo {
@@ -1570,4 +1570,10 @@ td form {
         font-size: 23px;
     }
 }
+
+
+
+
+
+
 
