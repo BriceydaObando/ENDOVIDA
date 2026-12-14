@@ -35,19 +35,19 @@ def registrar_paciente(nombre, apellido, documento, edad, correo, telefono):
         conexion.close()
 
 
+
 def obtener_seguimientos():
     conexion = obtener_conexion()
     try:
         cursor = conexion.cursor()
         ejecutar_consulta(cursor, """
-            SELECT s.id_seguimiento, p.nombre, p.apellido,
-                   ps.nombre, ps.apellido, s.fecha,
-                   s.observaciones, s.estado
+            SELECT s.id_seguimiento,
+                   s.id_paciente,
+                   s.id_personal,
+                   s.fecha,
+                   s.observaciones,
+                   s.estado
             FROM SEGUIMIENTO s
-            INNER JOIN PACIENTES p
-                ON s.id_paciente = p.id_paciente
-            INNER JOIN PERSONAL_SALUD ps
-                ON s.id_personal = ps.id_personal
             ORDER BY s.id_seguimiento
         """)
         return cursor.fetchall()
@@ -69,13 +69,14 @@ def obtener_personal_salud():
         conexion.close()
 
 
+
 def registrar_seguimiento(id_paciente, id_personal, fecha, observacion, estado):
     conexion = obtener_conexion()
     try:
         cursor = conexion.cursor()
         ejecutar_consulta(cursor, """
             INSERT INTO SEGUIMIENTO
-            (id_paciente, id_personal, fecha, observacion, estado)
+            (id_paciente, id_personal, fecha, observaciones, estado)
             VALUES (?, ?, ?, ?, ?)
         """, (id_paciente, id_personal, fecha, observacion, estado))
         conexion.commit()
@@ -91,11 +92,12 @@ def obtener_reportes():
     try:
         cursor = conexion.cursor()
         ejecutar_consulta(cursor, """
-            SELECT r.id_reporte, p.nombre, p.apellido,
-                   r.fecha, r.tiempo_reporte, r.descripcion
+            SELECT r.id_reporte,
+                   r.id_paciente,
+                   r.fecha,
+                   r.tiempo_reporte,
+                   r.descripcion
             FROM REPORTE r
-            INNER JOIN PACIENTES p
-                ON r.id_paciente = p.id_paciente
             ORDER BY r.id_reporte
         """)
         return cursor.fetchall()
@@ -164,5 +166,19 @@ def obtener_usuarios():
             ORDER BY id_usuario
         """)
         return cursor.fetchall()
+    finally:
+        conexion.close()
+
+def existe_usuario(usuario):
+    """Comprueba si ya existe una cuenta con ese nombre de usuario."""
+    conexion = obtener_conexion()
+    try:
+        cursor = conexion.cursor()
+        ejecutar_consulta(
+            cursor,
+            "SELECT id_usuario FROM USUARIOS WHERE usuario = ?",
+            (usuario,)
+        )
+        return cursor.fetchone() is not None
     finally:
         conexion.close()

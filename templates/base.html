@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -10,17 +11,43 @@
 </head>
 <body>
 
-    <nav>
-        <a href="/">Inicio</a>
-        <a href="/login">Iniciar sesión</a>
-        <a href="/pacientes">Pacientes</a>
-        <a href="/seguimiento">Seguimiento</a>
-        <a href="/reportes">Reportes</a>
-        <a href="/usuarios">Gestión de usuarios</a>
-    </nav>
+    <header class="encabezado">
+        <div class="contenedor-encabezado">
 
-    {% block contenido %}
-    {% endblock %}
+            <a href="/" class="marca-endovida">
+                <span class="marca-icono">E</span>
+                <span>
+                    <strong>ENDOVIDA</strong>
+                    <small>Registro y seguimiento</small>
+                </span>
+            </a>
+
+            <nav class="menu-principal">
+
+                <a href="/">Inicio</a>
+
+                {% if session.get("id_usuario") %}
+
+                    <a href="/pacientes">Pacientes</a>
+                    <a href="/seguimiento">Seguimiento</a>
+                    <a href="/reportes">Reportes</a>
+                    <a href="/usuarios">Gestión de usuarios</a>
+                    <a href="/logout" class="enlace-sesion">Cerrar sesión</a>
+
+                {% else %}
+
+                    <a href="/login" class="enlace-sesion">Iniciar sesión</a>
+
+                {% endif %}
+
+            </nav>
+        </div>
+    </header>
+
+    <main class="contenido-principal">
+        {% block contenido %}
+        {% endblock %}
+    </main>
 
 </body>
 </html>

@@ -57,3 +57,1516 @@ p {
     color: #666666;
     line-height: 1.7;
 }
+
+/* BOTONES: primera mejora visual de Gestión de usuarios */
+.boton,
+button {
+    display: inline-block;
+    border: 0;
+    border-radius: 9px;
+    padding: 11px 18px;
+    font-size: 15px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.boton:hover,
+button:hover {
+    transform: translateY(-1px);
+}
+
+.boton-primario,
+button:not(.boton-peligro) {
+    background-color: #587b83;
+    color: #ffffff;
+}
+
+.boton-primario:hover,
+button:not(.boton-peligro):hover {
+    background-color: #42666e;
+}
+
+.boton-peligro {
+    background-color: #a94d5a;
+    color: #ffffff;
+}
+
+.boton-peligro:hover {
+    background-color: #873b47;
+}
+
+
+/* =====================================
+   DISEÑO GENERAL DE ENDOVIDA
+===================================== */
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f3f8f7;
+    color: #263b39;
+}
+
+/* =====================================
+   ENCABEZADO
+===================================== */
+
+.encabezado {
+    width: 100%;
+    background-color: #145b55;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.12);
+}
+
+.contenedor-encabezado {
+    max-width: 1200px;
+    min-height: 85px;
+    margin: auto;
+    padding: 12px 25px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+/* MARCA ENDOVIDA */
+
+.marca-endovida {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: white;
+    text-decoration: none;
+}
+
+.marca-icono {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    background-color: #d6eee6;
+    color: #145b55;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 27px;
+    font-weight: bold;
+}
+
+.marca-endovida strong {
+    display: block;
+    font-size: 22px;
+    letter-spacing: 2px;
+}
+
+.marca-endovida small {
+    display: block;
+    margin-top: 4px;
+    color: #d6eee6;
+    font-size: 12px;
+}
+
+/* =====================================
+   MENÚ DE NAVEGACIÓN
+===================================== */
+
+.encabezado nav.menu-principal {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    background: transparent;
+    padding: 0;
+    margin: 0;
+}
+
+.encabezado nav.menu-principal a {
+    display: inline-block;
+    padding: 10px 12px;
+    border-radius: 7px;
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    transition: background-color 0.2s ease;
+}
+
+.encabezado nav.menu-principal a:hover {
+    background-color: #28776e;
+}
+
+.encabezado nav.menu-principal a.enlace-sesion {
+    background-color: #d6eee6;
+    color: #145b55;
+    font-weight: bold;
+}
+
+.encabezado nav.menu-principal a.enlace-sesion:hover {
+    background-color: white;
+}
+
+/* =====================================
+   CONTENIDO PRINCIPAL
+===================================== */
+
+.contenido-principal {
+    width: 92%;
+    max-width: 1200px;
+    margin: 35px auto;
+}
+
+/* =====================================
+   ADAPTACIÓN A CELULARES
+===================================== */
+
+@media (max-width: 760px) {
+
+    .contenedor-encabezado {
+        flex-direction: column;
+        padding: 18px 12px;
+    }
+
+    .encabezado nav.menu-principal {
+        width: 100%;
+        gap: 5px;
+    }
+
+    .encabezado nav.menu-principal a {
+        font-size: 13px;
+        padding: 9px;
+    }
+
+    .contenido-principal {
+        width: 94%;
+        margin: 22px auto;
+    }
+}
+
+
+/* =====================================
+   FORMULARIOS ENDOVIDA
+===================================== */
+
+form {
+    max-width: 650px;
+    margin: 25px auto;
+    padding: 28px;
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(20, 91, 85, 0.08);
+}
+
+label {
+    display: block;
+    margin-top: 16px;
+    margin-bottom: 7px;
+    color: #24544e;
+    font-weight: bold;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbdcd8;
+    border-radius: 7px;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 15px;
+    background-color: #fbfdfc;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: #28776e;
+    box-shadow: 0 0 0 3px rgba(40, 119, 110, 0.12);
+}
+
+/* =====================================
+   BOTONES
+===================================== */
+
+button,
+.boton {
+    display: inline-block;
+    padding: 11px 22px;
+    border: none;
+    border-radius: 7px;
+    background-color: #145b55;
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+button:hover,
+.boton:hover {
+    background-color: #28776e;
+}
+
+button:disabled {
+    background-color: #a9bbb7;
+    cursor: not-allowed;
+}
+
+/* =====================================
+   TABLAS
+===================================== */
+
+table {
+    width: 100%;
+    margin: 25px 0;
+    border-collapse: collapse;
+    background-color: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 3px 12px rgba(20, 91, 85, 0.07);
+}
+
+th {
+    padding: 14px;
+    background-color: #145b55;
+    color: white;
+    text-align: left;
+}
+
+td {
+    padding: 13px;
+    border-bottom: 1px solid #e4eeeb;
+}
+
+tr:hover td {
+    background-color: #f2f8f6;
+}
+
+/* =====================================
+   TITULOS Y TEXTOS
+===================================== */
+
+h1,
+h2 {
+    color: #145b55;
+}
+
+p {
+    line-height: 1.6;
+}
+
+/* =====================================
+   PANTALLAS PEQUEÑAS
+===================================== */
+
+@media (max-width: 600px) {
+
+    form {
+        padding: 18px;
+    }
+
+    table {
+        display: block;
+        overflow-x: auto;
+    }
+
+    button,
+    .boton {
+        max-width: 100%;
+    }
+}
+
+
+/* =====================================
+   PORTADA PRINCIPAL ENDOVIDA
+===================================== */
+
+.portada-endovida {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    padding: 55px 45px;
+    margin-bottom: 45px;
+    border-radius: 18px;
+    background: linear-gradient(120deg, #e1f1eb, #f4faf7);
+    box-shadow: 0 5px 20px rgba(20, 91, 85, 0.08);
+}
+
+.portada-texto {
+    flex: 1;
+    max-width: 650px;
+}
+
+.etiqueta-portada {
+    display: inline-block;
+    padding: 7px 13px;
+    border-radius: 20px;
+    background-color: #c8e6da;
+    color: #145b55;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.portada-texto h1 {
+    margin: 20px 0;
+    font-size: 38px;
+    color: #145b55;
+}
+
+.portada-texto h2 {
+    font-size: 21px;
+    line-height: 1.5;
+    color: #32645c;
+}
+
+.portada-texto p {
+    margin: 20px 0 28px;
+    font-size: 16px;
+    line-height: 1.8;
+    color: #536b65;
+}
+
+.boton-portada {
+    display: inline-block;
+    padding: 14px 27px;
+    border-radius: 8px;
+    background-color: #145b55;
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.boton-portada:hover {
+    background-color: #28776e;
+    transform: translateY(-2px);
+}
+
+/* ELEMENTO DECORATIVO */
+
+.portada-decoracion {
+    flex: 0 0 280px;
+    min-height: 250px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-radius: 22px;
+    background: linear-gradient(145deg, #145b55, #28776e);
+    color: white;
+    text-align: center;
+    box-shadow: 0 8px 20px rgba(20, 91, 85, 0.15);
+}
+
+.simbolo-endovida {
+    width: 105px;
+    height: 105px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 15px;
+    border: 3px solid #d6eee6;
+    border-radius: 50%;
+    color: #ffffff;
+    font-size: 65px;
+    font-weight: bold;
+}
+
+.portada-decoracion span {
+    font-size: 21px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.portada-decoracion small {
+    margin-top: 9px;
+    color: #d6eee6;
+    font-size: 12px;
+}
+
+/* FUNCIONES */
+
+.seccion-funciones {
+    margin: 45px 0 30px;
+    text-align: center;
+}
+
+.seccion-funciones h2 {
+    font-size: 27px;
+    color: #145b55;
+}
+
+.descripcion-funciones {
+    margin-bottom: 28px;
+    color: #637771;
+}
+
+.tarjetas-funciones {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.tarjeta-funcion {
+    padding: 25px;
+    border: 1px solid #e0ece7;
+    border-radius: 13px;
+    background-color: white;
+    text-align: left;
+    box-shadow: 0 4px 14px rgba(20, 91, 85, 0.06);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.tarjeta-funcion:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(20, 91, 85, 0.12);
+}
+
+.icono-funcion {
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    background-color: #e1f1eb;
+    color: #145b55;
+    font-size: 17px;
+    font-weight: bold;
+}
+
+.tarjeta-funcion h3 {
+    margin-top: 18px;
+    color: #145b55;
+}
+
+.tarjeta-funcion p {
+    color: #637771;
+    line-height: 1.7;
+}
+
+/* NOTA INFORMATIVA */
+
+.nota-endovida {
+    margin: 35px 0;
+    padding: 17px 20px;
+    border-left: 4px solid #28776e;
+    border-radius: 5px;
+    background-color: #eaf4f0;
+    color: #48665e;
+    font-size: 13px;
+}
+
+/* ADAPTACIÓN A CELULARES */
+
+@media (max-width: 760px) {
+
+    .portada-endovida {
+        flex-direction: column;
+        padding: 30px 22px;
+    }
+
+    .portada-texto h1 {
+        font-size: 30px;
+    }
+
+    .portada-texto h2 {
+        font-size: 18px;
+    }
+
+    .portada-decoracion {
+        width: 100%;
+        flex-basis: auto;
+        min-height: 210px;
+    }
+
+    .tarjetas-funciones {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* =====================================
+   MÓDULO DE PACIENTES
+===================================== */
+
+.titulo-modulo {
+    margin-bottom: 28px;
+}
+
+.titulo-modulo h1 {
+    margin-bottom: 8px;
+    font-size: 30px;
+}
+
+.titulo-modulo p,
+.panel-formulario > p,
+.panel-tabla > p {
+    color: #637771;
+    line-height: 1.6;
+}
+
+.panel-formulario,
+.panel-tabla {
+    margin: 25px 0;
+    padding: 28px;
+    border: 1px solid #e0ece7;
+    border-radius: 13px;
+    background: white;
+    box-shadow: 0 4px 14px rgba(20, 91, 85, 0.06);
+}
+
+.panel-formulario h2,
+.panel-tabla h2 {
+    margin-top: 0;
+    color: #145b55;
+}
+
+.formulario-pacientes {
+    max-width: none;
+    margin: 20px 0 0;
+    padding: 0;
+    background: transparent;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+.campos-pacientes {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 22px;
+    margin-bottom: 25px;
+}
+
+.campo-paciente label {
+    margin-top: 0;
+}
+
+.campo-paciente input {
+    margin-top: 5px;
+}
+
+.tabla-contenedor {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.tabla-contenedor table {
+    min-width: 750px;
+}
+
+@media (max-width: 650px) {
+
+    .campos-pacientes {
+        grid-template-columns: 1fr;
+    }
+
+    .panel-formulario,
+    .panel-tabla {
+        padding: 18px;
+    }
+
+    .titulo-modulo h1 {
+        font-size: 25px;
+    }
+}
+
+
+/* =====================================
+   NUEVA APARIENCIA ENDOVIDA
+   FONDO VERDE SUAVE Y DISEÑO ELEGANTE
+===================================== */
+
+body {
+    background-color: #edf5f1;
+    background-image:
+        radial-gradient(ellipse at 8% 12%, rgba(190, 222, 207, 0.45), transparent 35%),
+        radial-gradient(ellipse at 92% 85%, rgba(205, 229, 216, 0.5), transparent 38%),
+        linear-gradient(135deg, #f4f8f5, #eaf3ee);
+    background-attachment: fixed;
+    color: #304943;
+}
+
+/* ENCABEZADO */
+
+.encabezado {
+    background: linear-gradient(110deg, #174f49, #28766a);
+    box-shadow: 0 4px 18px rgba(25, 76, 67, 0.18);
+}
+
+.marca-icono {
+    background: #e0f0e7;
+    color: #17594f;
+    border-radius: 16px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.10);
+}
+
+.encabezado nav.menu-principal a {
+    border-radius: 9px;
+    transition: all 0.25s ease;
+}
+
+.encabezado nav.menu-principal a:hover {
+    background-color: rgba(255, 255, 255, 0.17);
+    transform: translateY(-2px);
+}
+
+.encabezado nav.menu-principal a.enlace-sesion {
+    background-color: #e1f0e8;
+    color: #17594f;
+}
+
+/* CONTENIDO GENERAL */
+
+main.contenido-principal {
+    max-width: 1200px;
+    width: 92%;
+    margin: 38px auto;
+    padding: 0;
+    background: transparent;
+    border-radius: 0;
+    box-shadow: none;
+    text-align: left;
+}
+
+/* TÍTULOS */
+
+h1, h2, h3 {
+    color: #205e53;
+}
+
+h1 {
+    letter-spacing: -0.5px;
+}
+
+/* TARJETAS Y PANELES */
+
+.panel-formulario,
+.panel-tabla,
+.tarjeta-funcion {
+    border: 1px solid #e0ebe4;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.96);
+    box-shadow: 0 6px 22px rgba(34, 91, 76, 0.08);
+}
+
+.panel-formulario:hover,
+.panel-tabla:hover {
+    box-shadow: 0 8px 25px rgba(34, 91, 76, 0.11);
+}
+
+/* FORMULARIOS */
+
+form {
+    border: 1px solid #e3eee7;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(34, 91, 76, 0.08);
+}
+
+input, select, textarea {
+    border: 1px solid #d2e2d9;
+    border-radius: 9px;
+    background-color: #fbfdfb;
+}
+
+input:focus, select:focus, textarea:focus {
+    border-color: #438b78;
+    box-shadow: 0 0 0 3px rgba(67, 139, 120, 0.13);
+}
+
+/* BOTONES */
+
+button, .boton {
+    border-radius: 9px;
+    background: linear-gradient(120deg, #205e53, #348475);
+    box-shadow: 0 3px 9px rgba(32, 94, 83, 0.12);
+    transition: all 0.25s ease;
+}
+
+button:hover, .boton:hover {
+    background: linear-gradient(120deg, #174f49, #286f62);
+    transform: translateY(-2px);
+}
+
+.boton-peligro {
+    background: #a94d5a;
+}
+
+.boton-peligro:hover {
+    background: #873b47;
+}
+
+button:disabled {
+    background: #a9bbb7;
+    box-shadow: none;
+    transform: none;
+}
+
+/* TABLAS */
+
+table {
+    border: 1px solid #e0ebe4;
+    border-radius: 13px;
+    box-shadow: 0 5px 18px rgba(34, 91, 76, 0.07);
+}
+
+th {
+    background: linear-gradient(110deg, #205e53, #348475);
+}
+
+td {
+    color: #405b52;
+}
+
+tr:nth-child(even) td {
+    background-color: #f6faf7;
+}
+
+tr:hover td {
+    background-color: #eaf4ee;
+}
+
+/* PORTADA */
+
+.portada-endovida {
+    border: 1px solid #e0ebe4;
+    background: linear-gradient(120deg, #e3f1e9, #f8fbf8);
+    box-shadow: 0 7px 24px rgba(34, 91, 76, 0.09);
+}
+
+.portada-decoracion {
+    background: linear-gradient(145deg, #205e53, #398b78);
+}
+
+/* ADAPTACIÓN A PANTALLAS PEQUEÑAS */
+
+@media (max-width: 760px) {
+    main.contenido-principal {
+        width: 94%;
+        margin: 24px auto;
+    }
+}
+
+/* FORMULARIOS PEQUEÑOS DENTRO DE TABLAS */
+
+td form {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+}
+/* IMAGEN PRINCIPAL DE ENDOVIDA */
+
+.imagen-portada {
+    flex: 0 0 380px;
+    min-height: auto;
+    padding: 12px;
+    background: #ffffff;
+    overflow: hidden;
+}
+
+.imagen-portada img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 15px;
+    object-fit: contain;
+}
+
+@media (max-width: 760px) {
+    .imagen-portada {
+        width: 100%;
+        flex: auto;
+    }
+}
+
+
+/* =========================================
+   PORTADA COMPLETA ENDOVIDA
+   IMAGEN DE FONDO Y CONTENIDO INTEGRADO
+========================================= */
+
+.portada-completa {
+    position: relative;
+    width: 100%;
+    min-height: 740px;
+    margin: 0 auto 20px;
+    overflow: hidden;
+    border-radius: 20px;
+    border: 1px solid #dce9e1;
+    box-shadow: 0 8px 25px rgba(34, 91, 76, 0.12);
+    isolation: isolate;
+}
+
+/* IMAGEN COMO FONDO */
+
+.portada-completa .fondo-portada {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+/* CAPA SUAVE PARA FACILITAR LA LECTURA */
+
+.portada-completa::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(
+        180deg,
+        rgba(246, 251, 247, 0.25),
+        rgba(239, 248, 242, 0.70)
+    );
+}
+
+/* CONTENIDO DENTRO DE LA IMAGEN */
+
+.contenido-portada {
+    position: relative;
+    z-index: 1;
+    min-height: 740px;
+    padding: 28px 35px 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+/* TEXTO PRINCIPAL */
+
+.texto-portada {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 15px 25px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.78);
+    text-align: center;
+    backdrop-filter: blur(5px);
+}
+
+.texto-portada .etiqueta-portada {
+    margin-bottom: 5px;
+}
+
+.texto-portada h1 {
+    margin: 5px 0 10px;
+    color: #174f49;
+    font-size: 32px;
+}
+
+.texto-portada h2 {
+    margin: 8px 0;
+    color: #32645c;
+    font-size: 17px;
+    line-height: 1.4;
+}
+
+.texto-portada p {
+    margin: 10px 0 15px;
+    color: #405b52;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.boton-portada {
+    padding: 11px 25px;
+}
+
+/* MÓDULOS */
+
+.funciones-portada {
+    padding: 16px 20px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(5px);
+}
+
+.funciones-portada > h2 {
+    margin: 0 0 5px;
+    color: #205e53;
+    text-align: center;
+    font-size: 22px;
+}
+
+.funciones-portada .descripcion-funciones {
+    margin: 0 0 13px;
+    color: #536b65;
+    text-align: center;
+    font-size: 14px;
+}
+
+.funciones-portada .tarjetas-funciones {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.funciones-portada .tarjeta-funcion {
+    padding: 15px;
+    margin: 0;
+    border-radius: 12px;
+    background: rgba(249, 252, 249, 0.96);
+    box-shadow: 0 3px 12px rgba(34, 91, 76, 0.07);
+}
+
+.funciones-portada .tarjeta-funcion h3 {
+    margin: 10px 0 5px;
+    font-size: 16px;
+}
+
+.funciones-portada .tarjeta-funcion p {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* NOTA INFORMATIVA */
+
+.portada-completa .nota-endovida {
+    margin: 0;
+    padding: 10px 15px;
+    border-left: 3px solid #28776e;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.84);
+    color: #405b52;
+    text-align: center;
+    font-size: 12px;
+}
+
+/* ADAPTACIÓN A CELULARES */
+
+@media (max-width: 760px) {
+
+    .portada-completa {
+        min-height: auto;
+    }
+
+    .portada-completa .fondo-portada {
+        object-position: center;
+    }
+
+    .contenido-portada {
+        min-height: auto;
+        padding: 18px 12px;
+        gap: 15px;
+    }
+
+    .texto-portada {
+        padding: 14px;
+    }
+
+    .texto-portada h1 {
+        font-size: 25px;
+    }
+
+    .texto-portada h2 {
+        font-size: 16px;
+    }
+
+    .funciones-portada {
+        padding: 13px;
+    }
+
+    .funciones-portada .tarjetas-funciones {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =====================================
+   FORMULARIO DE PACIENTES - ENDOVIDA
+===================================== */
+
+.modulo-pacientes {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: 25px;
+    border-radius: 20px;
+    background:
+        linear-gradient(
+           rgba(239, 248, 243, 0.88),
+           rgba(239, 248, 243, 0.91)
+        ),
+        url("../images/portada-endovida.png.png")
+        center / cover no-repeat;
+}
+
+/* Título del módulo */
+.modulo-pacientes .titulo-modulo {
+    padding: 18px;
+    margin-bottom: 20px;
+    border-radius: 15px;
+    background: rgba(255, 255, 255, 0.86);
+    text-align: center;
+}
+
+/* Paneles del formulario y de la tabla */
+.modulo-pacientes .panel-formulario,
+.modulo-pacientes .panel-tabla {
+    padding: 22px;
+    margin-bottom: 20px;
+    border: 1px solid rgba(216, 233, 222, 0.9);
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.92);
+    box-shadow: 0 5px 18px rgba(34, 91, 76, 0.10);
+    backdrop-filter: blur(5px);
+}
+
+/* Campos del formulario */
+.modulo-pacientes .campo-paciente input {
+    background-color: rgba(255, 255, 255, 0.96);
+}
+
+/* Adaptación a pantallas pequeñas */
+@media (max-width: 760px) {
+    .modulo-pacientes {
+        padding: 12px;
+    }
+
+    .modulo-pacientes .panel-formulario,
+    .modulo-pacientes .panel-tabla {
+        padding: 14px;
+    }
+}
+
+/* =====================================
+   MÓDULO DE SEGUIMIENTO - ENDOVIDA
+===================================== */
+
+.modulo-seguimiento {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: 25px;
+    border-radius: 20px;
+    background:
+        linear-gradient(
+            rgba(239, 248, 243, 0.88),
+            rgba(239, 248, 243, 0.91)
+        ),
+        url("../images/portada-endovida.png.png")
+        center / cover no-repeat;
+}
+
+.modulo-seguimiento .titulo-modulo {
+    padding: 18px;
+    margin-bottom: 20px;
+    border-radius: 15px;
+    background: rgba(255, 255, 255, 0.86);
+    text-align: center;
+}
+
+.modulo-seguimiento .panel-formulario,
+.modulo-seguimiento .panel-tabla {
+    padding: 22px;
+    margin-bottom: 20px;
+    border: 1px solid rgba(216, 233, 222, 0.9);
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.94);
+    box-shadow: 0 5px 18px rgba(34, 91, 76, 0.10);
+    backdrop-filter: blur(5px);
+}
+
+.campos-seguimiento {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin: 20px 0;
+}
+
+.campo-seguimiento {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.campo-seguimiento input,
+.campo-seguimiento select,
+.campo-seguimiento textarea {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #cbded3;
+    border-radius: 9px;
+    background: rgba(255, 255, 255, 0.97);
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+}
+
+.campo-seguimiento textarea {
+    resize: vertical;
+}
+
+.campo-observaciones {
+    grid-column: 1 / -1;
+}
+
+.mensaje-seguimiento {
+    padding: 10px;
+    border-radius: 8px;
+    background: #eaf5ed;
+    color: #205e53;
+}
+
+@media (max-width: 760px) {
+    .modulo-seguimiento {
+        padding: 12px;
+    }
+
+    .modulo-seguimiento .panel-formulario,
+    .modulo-seguimiento .panel-tabla {
+        padding: 14px;
+    }
+
+    .campos-seguimiento {
+        grid-template-columns: 1fr;
+    }
+
+    .campo-observaciones {
+        grid-column: auto;
+    }
+}
+
+/* =====================================
+   MÓDULO DE REPORTES - ENDOVIDA
+===================================== */
+
+.modulo-reportes {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: 25px;
+    border-radius: 20px;
+    background:
+        linear-gradient(
+            rgba(239, 248, 243, 0.88),
+            rgba(239, 248, 243, 0.91)
+        ),
+        url("../images/portada-endovida.png.png")
+        center / cover no-repeat;
+}
+
+.modulo-reportes .titulo-modulo {
+    padding: 18px;
+    margin-bottom: 20px;
+    border-radius: 15px;
+    background: rgba(255, 255, 255, 0.86);
+    text-align: center;
+}
+
+.modulo-reportes .panel-formulario,
+.modulo-reportes .panel-tabla {
+    padding: 22px;
+    margin-bottom: 20px;
+    border: 1px solid rgba(216, 233, 222, 0.9);
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.94);
+    box-shadow: 0 5px 18px rgba(34, 91, 76, 0.10);
+    backdrop-filter: blur(5px);
+}
+
+.campos-reportes {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin: 20px 0;
+}
+
+.campo-reporte {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.campo-reporte input,
+.campo-reporte select,
+.campo-reporte textarea {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #cbded3;
+    border-radius: 9px;
+    background: rgba(255, 255, 255, 0.97);
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+}
+
+.campo-reporte textarea {
+    resize: vertical;
+}
+
+.campo-descripcion {
+    grid-column: 1 / -1;
+}
+
+.mensaje-reporte {
+    padding: 10px;
+    border-radius: 8px;
+    background: #eaf5ed;
+    color: #205e53;
+}
+
+@media (max-width: 760px) {
+    .modulo-reportes {
+        padding: 12px;
+    }
+
+    .modulo-reportes .panel-formulario,
+    .modulo-reportes .panel-tabla {
+        padding: 14px;
+    }
+
+    .campos-reportes {
+        grid-template-columns: 1fr;
+    }
+
+    .campo-descripcion {
+        grid-column: auto;
+    }
+}
+
+/* =====================================
+   MÓDULO DE USUARIOS - ENDOVIDA
+===================================== */
+
+.modulo-usuarios {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: 25px;
+    border-radius: 20px;
+    background:
+        linear-gradient(
+            rgba(239, 248, 243, 0.88),
+            rgba(239, 248, 243, 0.91)
+        ),
+        url("../images/portada-endovida.png.png")
+        center / cover no-repeat;
+}
+
+.modulo-usuarios .titulo-modulo {
+    padding: 18px;
+    margin-bottom: 20px;
+    border-radius: 15px;
+    background: rgba(255, 255, 255, 0.86);
+    text-align: center;
+}
+
+.modulo-usuarios .panel-formulario,
+.modulo-usuarios .panel-tabla {
+    padding: 22px;
+    margin-bottom: 20px;
+    border: 1px solid rgba(216, 233, 222, 0.9);
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.94);
+    box-shadow: 0 5px 18px rgba(34, 91, 76, 0.10);
+    backdrop-filter: blur(5px);
+}
+
+.modulo-usuarios .mensaje-usuarios {
+    margin-top: 15px;
+    padding: 10px;
+    border-radius: 8px;
+    background: #eaf5ed;
+    color: #205e53;
+}
+
+.modulo-usuarios td form {
+    margin: 0;
+}
+
+@media (max-width: 760px) {
+    .modulo-usuarios {
+        padding: 12px;
+    }
+
+    .modulo-usuarios .panel-formulario,
+    .modulo-usuarios .panel-tabla {
+        padding: 14px;
+    }
+}
+/* AJUSTE DE IMAGEN COMPLETA EN LA PORTADA */
+
+.portada-decoracion.imagen-portada {
+    flex: 1 1 50%;
+    width: 50%;
+    max-width: 560px;
+    min-width: 0;
+    height: auto;
+    min-height: 0;
+    padding: 0;
+    overflow: visible;
+    background: transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.imagen-portada img {
+    display: block;
+    width: 100%;
+    max-width: 560px;
+    height: auto;
+    max-height: none;
+    object-fit: contain;
+    object-position: center;
+    border-radius: 16px;
+}
+
+@media (max-width: 760px) {
+    .portada-decoracion.imagen-portada {
+        width: 100%;
+        max-width: 100%;
+        flex: 1 1 100%;
+    }
+
+    .imagen-portada img {
+        width: 100%;
+        max-width: 100%;
+    }
+}
+
+/* PORTADA PRINCIPAL CON IMAGEN COMPLETA */
+
+.portada-imagen-principal {
+    width: 100%;
+    margin: 0 auto 28px;
+    padding: 0;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+}
+
+.imagen-banner {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: none;
+    object-fit: contain;
+    object-position: center;
+    border-radius: 16px;
+}
+
+/* TEXTO DE BIENVENIDA DEBAJO DE LA IMAGEN */
+
+.portada-bienvenida {
+    max-width: 900px;
+    margin: 0 auto 42px;
+    padding: 26px 30px;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.96);
+    border: 1px solid #e0ebe4;
+    border-radius: 16px;
+    box-shadow: 0 6px 22px rgba(34, 91, 76, 0.08);
+}
+
+.portada-bienvenida h1 {
+    margin-top: 0;
+    color: #205e53;
+}
+
+.portada-bienvenida h2 {
+    color: #39766a;
+    font-size: 20px;
+    line-height: 1.5;
+}
+
+.portada-bienvenida p {
+    color: #405b52;
+    line-height: 1.7;
+}
+
+@media (max-width: 760px) {
+    .portada-imagen-principal {
+        margin-bottom: 20px;
+    }
+
+    .imagen-banner {
+        border-radius: 10px;
+    }
+
+    .portada-bienvenida {
+        padding: 20px 16px;
+    }
+}
+
+/* PORTADA LIMPIA Y ELEGANTE */
+
+.portada-imagen-principal {
+    width: 100%;
+    margin: 0 auto 22px;
+    padding: 0;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+}
+
+.imagen-banner {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    object-position: center;
+    border-radius: 16px;
+}
+
+/* BIENVENIDA BREVE */
+
+.portada-bienvenida {
+    max-width: 850px;
+    margin: 0 auto 20px;
+    padding: 16px 24px;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.94);
+    border: 1px solid #e0ebe4;
+    border-radius: 14px;
+    box-shadow: 0 5px 18px rgba(34, 91, 76, 0.07);
+}
+
+.portada-bienvenida h1 {
+    margin: 0 0 10px;
+    color: #205e53;
+    font-size: 27px;
+}
+
+.portada-bienvenida p {
+    margin: 0 0 17px;
+    color: #405b52;
+    line-height: 1.6;
+}
+
+.portada-bienvenida .boton-portada {
+    display: inline-block;
+    margin: 0;
+}
+
+.nota-endovida {
+    margin: 15px auto;
+    text-align: center;
+    font-size: 12px;
+    color: #60766d;
+}
+
+@media (max-width: 760px) {
+    .imagen-banner {
+        border-radius: 10px;
+    }
+
+    .portada-bienvenida {
+        padding: 16px;
+    }
+
+    .portada-bienvenida h1 {
+        font-size: 23px;
+    }
+}

@@ -1,115 +1,135 @@
+
 {% extends "base.html" %}
 
 {% block title %}Seguimiento - EndoVida{% endblock %}
 
 {% block contenido %}
 
-<main>
-    <h1>Seguimiento de casos</h1>
+<section class="modulo-seguimiento">
 
-    <p>
-        Registra y consulta información relacionada con el seguimiento
-        de los casos de endometriosis.
-    </p>
+    <div class="titulo-modulo">
+        <span class="etiqueta-portada">GESTIÓN DE INFORMACIÓN</span>
+        <h1>Seguimiento de casos</h1>
+        <p>
+            Registra y consulta información relacionada con el seguimiento
+            de los casos de endometriosis.
+        </p>
+    </div>
 
-    <h2>Registrar nuevo seguimiento</h2>
+    <section class="panel-formulario">
 
-    {% if mensaje %}
-        <p>{{ mensaje }}</p>
-    {% endif %}
+        <h2>Registrar nuevo seguimiento</h2>
+        <p>Completa los datos para registrar el seguimiento del caso.</p>
 
-    <form method="POST">
+        {% if mensaje %}
+            <p class="mensaje-seguimiento">{{ mensaje }}</p>
+        {% endif %}
 
-        <label for="id_paciente">Paciente:</label>
-        <select id="id_paciente" name="id_paciente" required>
-            <option value="">Selecciona un paciente</option>
+        <form method="POST" class="formulario-seguimiento">
 
-           {% for paciente in pacientes %}
-    <option value="{{ paciente[0] }}">
-        ID {{ paciente[0] }} - {{ paciente[1] }} {{ paciente[2] }} - Documento: {{ paciente[3] }}
-    </option>
-{% endfor %}
-        </select>
+            <div class="campos-seguimiento">
 
-        <br><br>
+                <div class="campo-seguimiento">
+                    <label for="id_paciente">Paciente:</label>
+                    <select id="id_paciente" name="id_paciente" required>
+                        <option value="">Selecciona un paciente</option>
 
-        <label for="id_personal">Personal de salud:</label>
-        <select id="id_personal" name="id_personal" required>
-            <option value="">Selecciona el personal de salud</option>
+                        {% for paciente in pacientes %}
+                            <option value="{{ paciente[0] }}">
+                                ID {{ paciente[0] }} - {{ paciente[1] }} {{ paciente[2] }} - Documento: {{ paciente[3] }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
 
-            {% for persona in personal %}
-                <option value="{{ persona[0] }}">
-                    {{ persona[1] }} {{ persona[2] }} - {{ persona[3] }}
-                </option>
-            {% endfor %}
-        </select>
+                <div class="campo-seguimiento">
+                    <label for="id_personal">Personal de salud:</label>
+                    <select id="id_personal" name="id_personal" required>
+                        <option value="">Selecciona el personal de salud</option>
 
-        <br><br>
+                        {% for persona in personal %}
+                            <option value="{{ persona[0] }}">
+                                {{ persona[1] }} {{ persona[2] }} - {{ persona[3] }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
 
-        <label for="fecha">Fecha:</label>
-        <input type="date" id="fecha" name="fecha" required>
+                <div class="campo-seguimiento">
+                    <label for="fecha">Fecha:</label>
+                    <input type="date" id="fecha" name="fecha" required>
+                </div>
 
-        <br><br>
+                <div class="campo-seguimiento">
+                    <label for="estado">Estado:</label>
+                    <select id="estado" name="estado" required>
+                        <option value="">Selecciona un estado</option>
+                        <option value="Activo">Activo</option>
+                        <option value="En seguimiento">En seguimiento</option>
+                        <option value="En proceso">En proceso</option>
+                        <option value="Completado">Completado</option>
+                    </select>
+                </div>
 
-        <label for="observaciones">Observaciones:</label>
-        <textarea
-            id="observaciones"
-            name="observaciones"
-            rows="4"
-            required
-        ></textarea>
+                <div class="campo-seguimiento campo-observaciones">
+                    <label for="observaciones">Observaciones:</label>
+                    <textarea
+                        id="observaciones"
+                        name="observaciones"
+                        rows="4"
+                        required
+                    ></textarea>
+                </div>
 
-        <br><br>
+            </div>
 
-        <label for="estado">Estado:</label>
-        <select id="estado" name="estado" required>
-           <option value="">Selecciona un estado</option>
-           <option value="Activo">Activo</option>
-           <option value="En seguimiento">En seguimiento</option>
-           <option value="En proceso">En proceso</option>
-           <option value="Completado">Completado</option>
-        </select>
+            <button type="submit" class="boton boton-primario">
+                Registrar seguimiento
+            </button>
 
-        <br><br>
+        </form>
 
-        <button type="submit">Registrar seguimiento</button>
+    </section>
 
-    </form>
+    <section class="panel-tabla">
 
-    <h2>Seguimientos registrados</h2>
+        <h2>Seguimientos registrados</h2>
+        <p>Consulta la información de los seguimientos almacenados en ENDOVIDA.</p>
 
-    <table border="1">
+        <div class="tabla-contenedor">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID Seguimiento</th>
+                        <th>ID Paciente</th>
+                        <th>ID Personal</th>
+                        <th>Fecha</th>
+                        <th>Observaciones</th>
+                        <th>Estado</th>
+                    </tr>
+                </thead>
 
-        <thead>
-            <tr>
-                <th>ID Seguimiento</th>
-                <th>ID Paciente</th>
-                <th>ID Personal</th>
-                <th>Fecha</th>
-                <th>Observaciones</th>
-                <th>Estado</th>
-            </tr>
-        </thead>
+                <tbody>
+                    {% for seguimiento in seguimientos %}
+                    <tr>
+                        <td>{{ seguimiento[0] }}</td>
+                        <td>{{ seguimiento[1] }}</td>
+                        <td>{{ seguimiento[2] }}</td>
+                        <td>{{ seguimiento[3] }}</td>
+                        <td>{{ seguimiento[4] }}</td>
+                        <td>{{ seguimiento[5] }}</td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="6">No hay seguimientos registrados.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
 
-        <tbody>
-            {% for seguimiento in seguimientos %}
-            <tr>
-                <td>{{ seguimiento[0] }}</td>
-                <td>{{ seguimiento[1] }}</td>
-                <td>{{ seguimiento[2] }}</td>
-                <td>{{ seguimiento[3] }}</td>
-                <td>{{ seguimiento[4] }}</td>
-                <td>{{ seguimiento[5] }}</td>
-            </tr>
-            {% else %}
-            <tr>
-                <td colspan="6">No hay seguimientos registrados.</td>
-            </tr>
-            {% endfor %}
-        </tbody>
+    </section>
 
-    </table>
-
-</main>
+</section>
 
 {% endblock %}

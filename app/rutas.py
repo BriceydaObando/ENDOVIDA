@@ -19,13 +19,13 @@ from app.modelos import (
     obtener_seguimientos,
     obtener_reportes,
     registrar_usuario,
+    existe_usuario,
     obtener_personal_salud,
     registrar_seguimiento,
     registrar_reporte,
     obtener_usuarios,
     eliminar_usuario
 )
-
 
 
 def login_requerido(funcion):
@@ -68,23 +68,28 @@ def login():
         finally:
             conexion.close()
 
-        if (
-            usuario_encontrado
-            and check_password_hash(
-                usuario_encontrado[2],
-                contrasena
+        if not usuario_encontrado:
+            return render_template(
+                "login.html",
+                mensaje="PRUEBA: la aplicación no encontró el usuario en la base de datos."
             )
-        ):
-            session.clear()
-            session["id_usuario"] = usuario_encontrado[0]
-            session["usuario"] = usuario_encontrado[1]
 
-            return redirect(url_for("inicio"))
+        coincide = check_password_hash(
+            usuario_encontrado[2],
+            contrasena
+            )
 
-        return render_template(
-            "login.html",
-            mensaje="Usuario o contraseña incorrectos."
-        )
+        if not coincide:
+            return render_template(
+                "login.html",
+                mensaje="PRUEBA: encontró el usuario, pero la contraseña no coincide."
+            )
+
+        session.clear()
+        session["id_usuario"] = usuario_encontrado[0]
+        session["usuario"] = usuario_encontrado[1]
+
+        return redirect(url_for("inicio"))
 
     return render_template("login.html")
 
@@ -110,9 +115,27 @@ def registro():
                 mensaje="Completa todos los campos."
             )
 
+        if len(usuario) < 3 or len(usuario) > 50:
+            return render_template(
+                "registro.html",
+                mensaje="El nombre de usuario debe tener entre 3 y 50 caracteres."
+            )
+
+        if len(contrasena) < 8:
+            return render_template(
+                "registro.html",
+                mensaje="La contraseña debe tener al menos 8 caracteres."
+            )
+
+        if existe_usuario(usuario):
+            return render_template(
+                "registro.html",
+                mensaje="Ese nombre de usuario ya está registrado. Elige otro."
+            )
+
         registrar_usuario(usuario, contrasena)
 
-        return redirect(url_for("login"))
+        return redirect(url_for("usuarios", creado="si"))
 
     return render_template("registro.html")
 
@@ -243,7 +266,11 @@ def reportes():
 @login_requerido
 def usuarios():
 
-    mensaje = None
+    mensaje = (
+        "Usuario creado correctamente."
+        if request.args.get("creado") == "si"
+        else None
+    )
 
     if request.method == "POST":
         try:

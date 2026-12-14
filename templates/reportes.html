@@ -1,113 +1,124 @@
+
 {% extends "base.html" %}
 
 {% block title %}Reportes - EndoVida{% endblock %}
 
 {% block contenido %}
 
-<main>
+<section class="modulo-reportes">
 
-    <h1>Gestión de reportes</h1>
+    <div class="titulo-modulo">
+        <span class="etiqueta-portada">GESTIÓN DE INFORMACIÓN</span>
+        <h1>Gestión de reportes</h1>
+        <p>
+            Registra y consulta reportes relacionados con la información
+            almacenada en ENDOVIDA.
+        </p>
+    </div>
 
-    <p>
-        En este módulo se pueden registrar y consultar reportes
-        relacionados con la información almacenada en EndoVida.
-    </p>
+    <section class="panel-formulario">
 
-    <h2>Registrar nuevo reporte</h2>
+        <h2>Registrar nuevo reporte</h2>
+        <p>Completa los datos para registrar un nuevo reporte.</p>
 
-    {% if mensaje %}
-        <p>{{ mensaje }}</p>
-    {% endif %}
+        {% if mensaje %}
+            <p class="mensaje-reporte">{{ mensaje }}</p>
+        {% endif %}
 
-    <form method="POST">
+        <form method="POST" class="formulario-reportes">
 
-        <label for="id_paciente">Paciente:</label>
-        <select id="id_paciente" name="id_paciente" required>
-            <option value="">Selecciona un paciente</option>
+            <div class="campos-reportes">
 
-            {% for paciente in pacientes %}
-                <option value="{{ paciente[0] }}">
-                    ID {{ paciente[0] }} -
-                    {{ paciente[1] }} {{ paciente[2] }} -
-                    Documento: {{ paciente[3] }}
-                </option>
-            {% endfor %}
+                <div class="campo-reporte">
+                    <label for="id_paciente">Paciente:</label>
+                    <select id="id_paciente" name="id_paciente" required>
+                        <option value="">Selecciona un paciente</option>
 
-        </select>
+                        {% for paciente in pacientes %}
+                            <option value="{{ paciente[0] }}">
+                                ID {{ paciente[0] }} -
+                                {{ paciente[1] }} {{ paciente[2] }} -
+                                Documento: {{ paciente[3] }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
 
-        <br><br>
+                <div class="campo-reporte">
+                    <label for="fecha">Fecha del reporte:</label>
+                    <input type="date" id="fecha" name="fecha" required>
+                </div>
 
-        <label for="fecha">Fecha del reporte:</label>
-        <input type="date" id="fecha" name="fecha" required>
+                <div class="campo-reporte">
+                    <label for="tiempo_reporte">Tiempo del reporte:</label>
+                    <input
+                        type="text"
+                        id="tiempo_reporte"
+                        name="tiempo_reporte"
+                        placeholder="Ejemplo: 10 minutos"
+                        maxlength="50"
+                        required
+                    >
+                </div>
 
-        <br><br>
+                <div class="campo-reporte campo-descripcion">
+                    <label for="descripcion">Descripción:</label>
+                    <textarea
+                        id="descripcion"
+                        name="descripcion"
+                        rows="4"
+                        maxlength="500"
+                        required
+                    ></textarea>
+                </div>
 
-        <label for="tiempo_reporte">Tiempo del reporte:</label>
-<input
-    type="text"
-    id="tiempo_reporte"
-    name="tiempo_reporte"
-    placeholder="Ejemplo: 10 minutos"
-    maxlength="50"
-    required
->
+            </div>
 
-        <br><br>
+            <button type="submit" class="boton boton-primario">
+                Registrar reporte
+            </button>
 
-        <label for="descripcion">Descripción:</label>
+        </form>
 
-        <textarea
-            id="descripcion"
-            name="descripcion"
-            rows="4"
-            maxlength="500"
-            required
-        ></textarea>
+    </section>
 
-        <br><br>
+    <section class="panel-tabla">
 
-        <button type="submit">Registrar reporte</button>
+        <h2>Reportes registrados</h2>
+        <p>Consulta la información de los reportes almacenados en ENDOVIDA.</p>
 
-    </form>
+        <div class="tabla-contenedor">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID Reporte</th>
+                        <th>ID Paciente</th>
+                        <th>Fecha</th>
+                        <th>Periodicidad</th>
+                        <th>Descripción</th>
+                    </tr>
+                </thead>
 
-    <h2>Reportes registrados</h2>
+                <tbody>
+                    {% for reporte in reportes %}
+                    <tr>
+                        <td>{{ reporte[0] }}</td>
+                        <td>{{ reporte[1] }}</td>
+                        <td>{{ reporte[2] }}</td>
+                        <td>{{ reporte[3] }}</td>
+                        <td>{{ reporte[4] }}</td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="5">No hay reportes registrados.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
 
-    <table border="1">
+    </section>
 
-        <thead>
-            <tr>
-                <th>ID Reporte</th>
-                <th>ID Paciente</th>
-                <th>Fecha</th>
-                <th>Periodicidad</th>
-                <th>Descripción</th>
-            </tr>
-        </thead>
-
-        <tbody>
-
-            {% for reporte in reportes %}
-
-            <tr>
-                <td>{{ reporte[0] }}</td>
-                <td>{{ reporte[1] }}</td>
-                <td>{{ reporte[2] }}</td>
-                <td>{{ reporte[3] }}</td>
-                <td>{{ reporte[4] }}</td>
-            </tr>
-
-            {% else %}
-
-            <tr>
-                <td colspan="5">No hay reportes registrados.</td>
-            </tr>
-
-            {% endfor %}
-
-        </tbody>
-
-    </table>
-
-</main>
+</section>
 
 {% endblock %}

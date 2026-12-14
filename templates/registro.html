@@ -12,12 +12,12 @@
     <form method="POST">
 
         <label for="usuario">Usuario:</label>
-        <input type="text" id="usuario" name="usuario" required>
+        <input type="text" id="usuario" name="usuario" minlength="3" maxlength="50" required>
 
         <br><br>
 
         <label for="contrasena">Contraseña:</label>
-        <input type="password" id="contrasena" name="contrasena" required>
+        <input type="password" id="contrasena" name="contrasena" minlength="8" required>
 
         <br><br>
 
@@ -27,7 +27,7 @@
 
     <br>
 
-    <a href="/login">¿Ya tienes una cuenta? Inicia sesión</a>
+    <a href="{{ url_for('usuarios') }}">Volver a Gestión de usuarios</a>
 </main>
 
 {% endblock %}

@@ -1,6 +1,7 @@
 import os
-
+from dotenv import load_dotenv
 from flask import Flask
+load_dotenv(override=True)
 
 app = Flask(
     __name__,

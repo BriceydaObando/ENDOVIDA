@@ -1,81 +1,112 @@
+
 {% extends "base.html" %}
 
 {% block title %}Pacientes - EndoVida{% endblock %}
 
 {% block contenido %}
 
-<main>
-    <h1>Registro de pacientes</h1>
+<section class="modulo-pacientes">
 
-    <p>Ingresa la información de la persona que deseas registrar.</p>
+    <div class="titulo-modulo">
+        <span class="etiqueta-portada">GESTIÓN DE INFORMACIÓN</span>
+        <h1>Registro de pacientes</h1>
+        <p>
+            Registra y consulta la información de las personas
+            incluidas en el sistema ENDOVIDA.
+        </p>
+    </div>
 
-    <form method="POST" onsubmit="return validarFormulario()">
+    <section class="panel-formulario">
 
-        <label for="nombre">Nombre:</label>
-        <input type="text" id="nombre" name="nombre" required>
+        <h2>Registrar nuevo paciente</h2>
+        <p>Completa los siguientes datos para realizar el registro.</p>
 
-        <br><br>
+        <form method="POST" onsubmit="return validarFormulario()" class="formulario-pacientes">
 
-        <label for="apellido">Apellido:</label>
-        <input type="text" id="apellido" name="apellido" required>
+            <div class="campos-pacientes">
 
-        <br><br>
+                <div class="campo-paciente">
+                    <label for="nombre">Nombre:</label>
+                    <input type="text" id="nombre" name="nombre" required>
+                </div>
 
-        <label for="documento">Número de documento:</label>
-        <input type="text" id="documento" name="documento" required>
+                <div class="campo-paciente">
+                    <label for="apellido">Apellido:</label>
+                    <input type="text" id="apellido" name="apellido" required>
+                </div>
 
-        <br><br>
+                <div class="campo-paciente">
+                    <label for="documento">Número de documento:</label>
+                    <input type="text" id="documento" name="documento" required>
+                </div>
 
-        <label for="edad">Edad:</label>
-        <input type="number" id="edad" name="edad" min="1" max="120" required>
+                <div class="campo-paciente">
+                    <label for="edad">Edad:</label>
+                    <input type="number" id="edad" name="edad" min="1" max="120" required>
+                </div>
 
-        <br><br>
+                <div class="campo-paciente">
+                    <label for="correo">Correo electrónico:</label>
+                    <input type="email" id="correo" name="correo" required>
+                </div>
 
-        <label for="correo">Correo:</label>
-        <input type="email" id="correo" name="correo" required>
+                <div class="campo-paciente">
+                    <label for="telefono">Teléfono:</label>
+                    <input type="tel" id="telefono" name="telefono" required>
+                </div>
 
-        <br><br>
+            </div>
 
-        <label for="telefono">Teléfono:</label>
-        <input type="tel" id="telefono" name="telefono" required>
+            <button type="submit" class="boton boton-primario">
+                Registrar paciente
+            </button>
 
-        <br><br>
+        </form>
 
-        <button type="submit">Registrar paciente</button>
+    </section>
 
-    </form>
+    <section class="panel-tabla">
 
-    <h2>Pacientes registrados</h2>
+        <h2>Pacientes registrados</h2>
+        <p>Consulta los registros almacenados en ENDOVIDA.</p>
 
-    <table border="1">
-        <thead>
-            <tr>
-                <th>ID</th>
-                <th>Nombre</th>
-                <th>Apellido</th>
-                <th>Documento</th>
-                <th>Edad</th>
-                <th>Correo</th>
-                <th>Teléfono</th>
-            </tr>
-        </thead>
+        <div class="tabla-contenedor">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nombre</th>
+                        <th>Apellido</th>
+                        <th>Documento</th>
+                        <th>Edad</th>
+                        <th>Correo</th>
+                        <th>Teléfono</th>
+                    </tr>
+                </thead>
 
-        <tbody>
-            {% for paciente in pacientes %}
-            <tr>
-                <td>{{ paciente[0] }}</td>
-                <td>{{ paciente[1] }}</td>
-                <td>{{ paciente[2] }}</td>
-                <td>{{ paciente[3] }}</td>
-                <td>{{ paciente[4] }}</td>
-                <td>{{ paciente[5] }}</td>
-                <td>{{ paciente[6] }}</td>
-            </tr>
-            {% endfor %}
-        </tbody>
-    </table>
+                <tbody>
+                    {% for paciente in pacientes %}
+                    <tr>
+                        <td>{{ paciente[0] }}</td>
+                        <td>{{ paciente[1] }}</td>
+                        <td>{{ paciente[2] }}</td>
+                        <td>{{ paciente[3] }}</td>
+                        <td>{{ paciente[4] }}</td>
+                        <td>{{ paciente[5] }}</td>
+                        <td>{{ paciente[6] }}</td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="7">No hay pacientes registrados.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
 
-</main>
+    </section>
+
+</section>
 
 <script>
 function validarFormulario() {

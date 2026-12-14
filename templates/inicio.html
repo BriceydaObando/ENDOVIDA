@@ -1,32 +1,42 @@
+
 {% extends "base.html" %}
 
 {% block title %}Inicio - EndoVida{% endblock %}
 
 {% block contenido %}
 
-<main class="inicio">
+<section class="portada-imagen-principal">
+    <img
+        src="{{ url_for('static', filename='images/portada-endovida.png') }}"
+        alt="ENDOVIDA - Registro y seguimiento"
+        class="imagen-banner"
+    >
+</section>
 
-    <section class="bienvenida">
-        <h1>Bienvenido a EndoVida</h1>
+<section class="portada-bienvenida">
 
-        <h2>
-            Sistema de información para el registro y seguimiento
-            de casos relacionados con endometriosis
-        </h2>
+    <h1>Bienvenido a ENDOVIDA</h1>
 
-        <p>
-            EndoVida es una herramienta tecnológica orientada a
-            organizar, consultar y realizar seguimiento de información
-            relacionada con casos de endometriosis.
-        </p>
+    <p>
+        Sistema de información para el registro y seguimiento
+        de casos relacionados con endometriosis.
+    </p>
 
-        <p>
-            Su propósito es facilitar la gestión de información
-            y contribuir a su análisis desde una perspectiva de
-            salud pública.
-        </p>
-    </section>
+    {% if session.get("id_usuario") %}
+        <a href="/pacientes" class="boton-portada">
+            Ir al sistema
+        </a>
+    {% else %}
+        <a href="/login" class="boton-portada">
+            Iniciar sesión
+        </a>
+    {% endif %}
 
-</main>
+</section>
+
+<p class="nota-endovida">
+    ENDOVIDA no reemplaza la valoración de profesionales de salud
+    ni está diseñado para realizar diagnósticos.
+</p>
 
 {% endblock %}
