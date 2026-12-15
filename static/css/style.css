@@ -1687,7 +1687,39 @@ td form {
     box-shadow: 0 5px 20px rgba(34, 91, 76, 0.10);
     backdrop-filter: blur(3px);
 }
+/* CENTRAR FORMULARIO DE INICIO DE SESIÓN */
 
+.modulo-login {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 65vh;
+}
+
+.modulo-login .titulo-modulo {
+    width: 100%;
+    text-align: center;
+}
+
+.modulo-login .panel-formulario {
+    width: 100%;
+    max-width: 480px;
+    margin: 20px auto;
+    text-align: left;
+}
+
+.modulo-login .panel-formulario label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+.modulo-login .panel-formulario input {
+    display: block;
+    width: 100%;
+    margin-bottom: 20px;
+}
 
 
 
