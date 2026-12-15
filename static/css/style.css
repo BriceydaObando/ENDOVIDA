@@ -1654,6 +1654,40 @@ td form {
     }
 }
 
+/* =====================================
+   INICIO DE SESIÓN - ENDOVIDA
+===================================== */
+
+.modulo-login {
+    padding: 25px;
+    border-radius: 18px;
+    background:
+        linear-gradient(
+            rgba(239, 248, 243, 0.48),
+            rgba(239, 248, 243, 0.56)
+        ),
+        url("../images/portada-endovida.png")
+        center / contain no-repeat;
+}
+
+.modulo-login .titulo-modulo {
+    max-width: 650px;
+    margin: 0 auto 20px;
+    padding: 15px;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.48);
+    border-radius: 15px;
+}
+
+.modulo-login .panel-formulario {
+    max-width: 500px;
+    padding: 28px;
+    background: rgba(255, 255, 255, 0.88);
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(34, 91, 76, 0.10);
+    backdrop-filter: blur(3px);
+}
+
 
 
 
