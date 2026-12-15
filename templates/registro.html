@@ -1,33 +1,56 @@
+
 {% extends "base.html" %}
 
 {% block title %}Registro - EndoVida{% endblock %}
 
 {% block contenido %}
 
-<main>
-    <h1>Registro de usuario</h1>
+<main class="modulo-registro">
 
-    <p>Crea una cuenta para acceder al sistema EndoVida.</p>
+    <section class="titulo-modulo">
+        <h1>Registro de usuario</h1>
+        <p>Crea una cuenta para acceder al sistema EndoVida.</p>
+    </section>
 
-    <form method="POST">
+    <section class="panel-formulario panel-registro">
 
-        <label for="usuario">Usuario:</label>
-        <input type="text" id="usuario" name="usuario" minlength="3" maxlength="50" required>
+        <form method="POST" class="formulario-registro">
 
-        <br><br>
+            <div class="campo-registro">
+                <label for="usuario">Usuario:</label>
+                <input
+                    type="text"
+                    id="usuario"
+                    name="usuario"
+                    minlength="3"
+                    maxlength="50"
+                    required
+                >
+            </div>
 
-        <label for="contrasena">Contraseña:</label>
-        <input type="password" id="contrasena" name="contrasena" minlength="8" required>
+            <div class="campo-registro">
+                <label for="contrasena">Contraseña:</label>
+                <input
+                    type="password"
+                    id="contrasena"
+                    name="contrasena"
+                    minlength="8"
+                    required
+                >
+            </div>
 
-        <br><br>
+            <button type="submit">Registrarse</button>
 
-        <button type="submit">Registrarse</button>
+        </form>
 
-    </form>
+        <p class="volver-registro">
+            <a href="{{ url_for('usuarios') }}">
+                Volver a Gestión de usuarios
+            </a>
+        </p>
 
-    <br>
+    </section>
 
-    <a href="{{ url_for('usuarios') }}">Volver a Gestión de usuarios</a>
 </main>
 
 {% endblock %}

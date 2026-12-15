@@ -1581,7 +1581,78 @@ td form {
 .modulo-reportes .panel-tabla h2 {
     font-size: 19px;
 }
+/* =====================================
+   REGISTRO DE USUARIO - ENDOVIDA
+===================================== */
 
+.modulo-registro {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: 25px;
+    border-radius: 20px;
+    background:
+        linear-gradient(
+            rgba(239, 248, 243, 0.48),
+            rgba(239, 248, 243, 0.56)
+        ),
+        url("../images/portada-endovida.png")
+        center / contain no-repeat;
+}
+
+.modulo-registro .titulo-modulo {
+    padding: 12px;
+    margin-bottom: 20px;
+    border-radius: 15px;
+    background: rgba(255, 255, 255, 0.48);
+    text-align: center;
+}
+
+.modulo-registro .panel-registro {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 22px;
+    background: rgba(255, 255, 255, 0.32);
+    box-shadow: 0 3px 12px rgba(34, 91, 76, 0.08);
+    backdrop-filter: blur(2px);
+}
+
+.modulo-registro .formulario-registro {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    box-shadow: none;
+}
+
+.modulo-registro .campo-registro {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.modulo-registro .campo-registro input {
+    padding: 11px;
+    background: rgba(255, 255, 255, 0.94);
+    border-radius: 9px;
+}
+
+.modulo-registro .volver-registro {
+    margin-top: 18px;
+    text-align: center;
+}
+
+@media (max-width: 760px) {
+    .modulo-registro {
+        padding: 12px;
+    }
+
+    .modulo-registro .panel-registro {
+        padding: 14px;
+    }
+}
 
 
 
