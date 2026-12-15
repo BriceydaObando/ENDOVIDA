@@ -1542,7 +1542,7 @@ td form {
 .modulo-reportes .panel-formulario,
 .modulo-reportes .panel-tabla {
     padding: 14px;
-    background: rgba(255, 255, 255, 0.32);
+    background: rgba(255, 255, 255, 0.45);
     box-shadow: 0 3px 12px rgba(34, 91, 76, 0.08);
     backdrop-filter: blur(2px);
 }
