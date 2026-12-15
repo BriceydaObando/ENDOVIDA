@@ -1653,12 +1653,17 @@ td form {
         padding: 14px;
     }
 }
-
 /* =====================================
    INICIO DE SESIÓN - ENDOVIDA
 ===================================== */
 
 .modulo-login {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 65vh;
     padding: 25px;
     border-radius: 18px;
     background:
@@ -1671,6 +1676,7 @@ td form {
 }
 
 .modulo-login .titulo-modulo {
+    width: 100%;
     max-width: 650px;
     margin: 0 auto 20px;
     padding: 15px;
@@ -1679,34 +1685,20 @@ td form {
     border-radius: 15px;
 }
 
-.modulo-login .panel-formulario {
-    max-width: 500px;
+.modulo-login form.panel-formulario {
+    display: block;
+    width: 100%;
+    max-width: 480px;
+    margin: 20px auto !important;
     padding: 28px;
+    float: none;
+    position: static;
+    transform: none;
+    text-align: left;
     background: rgba(255, 255, 255, 0.88);
     border-radius: 15px;
     box-shadow: 0 5px 20px rgba(34, 91, 76, 0.10);
     backdrop-filter: blur(3px);
-}
-/* CENTRAR FORMULARIO DE INICIO DE SESIÓN */
-
-.modulo-login {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    min-height: 65vh;
-}
-
-.modulo-login .titulo-modulo {
-    width: 100%;
-    text-align: center;
-}
-
-.modulo-login .panel-formulario {
-    width: 100%;
-    max-width: 480px;
-    margin: 20px auto;
-    text-align: left;
 }
 
 .modulo-login .panel-formulario label {
@@ -1720,8 +1712,3 @@ td form {
     width: 100%;
     margin-bottom: 20px;
 }
-
-
-
-
-
