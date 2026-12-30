@@ -1,7 +1,7 @@
 
 {% extends "base.html" %}
 
-{% block title %}Gestión de usuarios - EndoVida{% endblock %}
+{% block title %}Gestión de usuarios - ENDOVIDA{% endblock %}
 
 {% block contenido %}
 
@@ -9,89 +9,83 @@
 
     <div class="titulo-modulo">
         <span class="etiqueta-portada">ADMINISTRACIÓN DEL SISTEMA</span>
+
         <h1>Gestión de usuarios</h1>
+
         <p>
-            Consulta y administra los usuarios registrados en ENDOVIDA.
+            Consulta las cuentas registradas y sus permisos
+            dentro de ENDOVIDA.
         </p>
     </div>
 
-    <section class="panel-formulario">
-
-        <h2>Administración de usuarios</h2>
-        <p>
-            Desde este módulo puedes consultar los usuarios
-            y registrar nuevas cuentas de acceso.
-        </p>
-
-        <a href="{{ url_for('registro') }}" class="boton boton-primario">
-            + Agregar usuario
-        </a>
-
-        {% if mensaje %}
-            <p class="mensaje-usuarios">{{ mensaje }}</p>
-        {% endif %}
-
-    </section>
+    {% if mensaje %}
+        <p class="mensaje-usuarios">{{ mensaje }}</p>
+    {% endif %}
 
     <section class="panel-tabla">
 
         <h2>Usuarios registrados</h2>
-        <p>Consulta las cuentas de acceso existentes en el sistema.</p>
+
+        <p>
+            Desde aquí puedes consultar las cuentas creadas
+            en la plataforma y verificar el rol asignado.
+        </p>
 
         {% if usuarios %}
 
             <div class="tabla-contenedor">
+
                 <table>
+
                     <thead>
                         <tr>
                             <th>ID Usuario</th>
                             <th>Nombre de usuario</th>
-                            <th>Acción</th>
+                            <th>Rol asignado</th>
+                            <th>Cuenta</th>
                         </tr>
                     </thead>
 
                     <tbody>
+
                         {% for usuario in usuarios %}
+
                         <tr>
                             <td>{{ usuario[0] }}</td>
+
                             <td>{{ usuario[1] }}</td>
+
                             <td>
-                                {% if usuario[0] != session.get("id_usuario") %}
-                                    <form method="POST">
-                                        <input
-                                            type="hidden"
-                                            name="id_usuario"
-                                            value="{{ usuario[0] }}"
-                                        >
-
-                                        <button
-                                            type="submit"
-                                            class="boton boton-peligro"
-                                            onclick="return confirm('¿Seguro que deseas eliminar este usuario?');"
-                                        >
-                                            Eliminar
-                                        </button>
-                                    </form>
+                                {% if usuario[2] == "personal_salud" %}
+                                    Personal de salud
+                                {% elif usuario[2] == "usuario" %}
+                                    Usuario
                                 {% else %}
-                                    <button
-                                        type="button"
-                                        class="boton boton-peligro"
-                                        disabled
-                                    >
-                                        Eliminar
-                                    </button>
+                                    No identificado
+                                {% endif %}
+                            </td>
 
-                                    <small>Sesión activa</small>
+                            <td>
+                                {% if usuario[0] == session.get("id_usuario") %}
+                                    Tu cuenta
+                                {% else %}
+                                    Registrado
                                 {% endif %}
                             </td>
                         </tr>
+
                         {% endfor %}
+
                     </tbody>
+
                 </table>
+
             </div>
 
         {% else %}
+
             <p>No hay usuarios registrados.</p>
+
         {% endif %}
 
     </section>

@@ -1,0 +1,80 @@
+
+{% extends "base.html" %}
+
+{% block title %}Mi perfil - ENDOVIDA{% endblock %}
+
+{% block contenido %}
+
+<section class="modulo-usuarios">
+
+    <div class="titulo-modulo">
+        <span class="etiqueta-portada">INFORMACIÓN PERSONAL</span>
+
+        <h1>Mi perfil</h1>
+
+        <p>
+            Consulta los datos personales asociados a tu cuenta ENDOVIDA.
+        </p>
+    </div>
+
+    {% if paciente %}
+
+        <section class="panel-formulario">
+
+            <h2>Mis datos personales</h2>
+
+            <div class="datos-perfil">
+
+                <p>
+                    <strong>Nombre:</strong>
+                    {{ paciente[1] }}
+                </p>
+
+                <p>
+                    <strong>Apellido:</strong>
+                    {{ paciente[2] }}
+                </p>
+
+                <p>
+                    <strong>Documento:</strong>
+                    {{ paciente[3] }}
+                </p>
+
+                <p>
+                    <strong>Edad:</strong>
+                    {{ paciente[4] }} años
+                </p>
+
+                <p>
+                    <strong>Correo electrónico:</strong>
+                    {{ paciente[5] or "No registrado" }}
+                </p>
+
+                <p>
+                    <strong>Teléfono:</strong>
+                    {{ paciente[6] or "No registrado" }}
+                </p>
+
+            </div>
+
+        </section>
+
+    {% else %}
+
+        <section class="panel-formulario">
+            <h2>Perfil no disponible</h2>
+            <p>
+                No encontramos un perfil de paciente asociado
+                a tu cuenta. Comunícate con el personal autorizado.
+            </p>
+        </section>
+
+    {% endif %}
+
+    <a href="{{ url_for('mi_espacio') }}" class="boton boton-primario">
+        Volver a mi espacio personal
+    </a>
+
+</section>
+
+{% endblock %}

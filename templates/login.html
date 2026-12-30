@@ -1,7 +1,7 @@
 
 {% extends "base.html" %}
 
-{% block title %}Iniciar sesión - EndoVida{% endblock %}
+{% block title %}Iniciar sesión - ENDOVIDA{% endblock %}
 
 {% block contenido %}
 
@@ -9,20 +9,47 @@
 
     <div class="titulo-modulo">
         <h1>Iniciar sesión</h1>
-        <p>Ingresa tus datos para acceder al sistema EndoVida.</p>
+        <p>Ingresa tus datos para acceder a ENDOVIDA.</p>
     </div>
 
-    <form method="POST" class="panel-formulario">
+    <form
+        method="POST"
+        action="{{ url_for('login') }}"
+        class="panel-formulario"
+    >
+
+        {% if mensaje %}
+            <p class="mensaje-login" role="alert">
+                {{ mensaje }}
+            </p>
+        {% endif %}
 
         <label for="usuario">Usuario:</label>
-        <input type="text" id="usuario" name="usuario" required>
+        <input
+            type="text"
+            id="usuario"
+            name="usuario"
+            autocomplete="username"
+            required
+        >
 
         <label for="contrasena">Contraseña:</label>
-        <input type="password" id="contrasena" name="contrasena" required>
+        <input
+            type="password"
+            id="contrasena"
+            name="contrasena"
+            autocomplete="current-password"
+            required
+        >
 
         <button type="submit">Ingresar</button>
 
     </form>
+
+    <p class="volver-registro">
+        ¿Todavía no tienes una cuenta?
+        <a href="{{ url_for('registro') }}">Regístrate aquí.</a>
+    </p>
 
 </section>
 

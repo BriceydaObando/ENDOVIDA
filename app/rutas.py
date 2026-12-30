@@ -1,4 +1,3 @@
-
 from datetime import date
 from functools import wraps
 
@@ -7,42 +6,69 @@ from flask import (
     request,
     redirect,
     url_for,
-    session
+    session,
+    abort
 )
+
 from werkzeug.security import check_password_hash
 
 from app import app
 from app.conexion import obtener_conexion, ejecutar_consulta
+
 from app.modelos import (
     obtener_pacientes,
     registrar_paciente,
     obtener_seguimientos,
     obtener_reportes,
-    registrar_usuario,
-    existe_usuario,
     obtener_personal_salud,
     registrar_seguimiento,
     registrar_reporte,
     obtener_usuarios,
-    eliminar_usuario
+    existe_usuario,
+    registrar_usuario_con_paciente,
+    obtener_paciente_usuario,
+    registrar_reporte_usuario,
+    obtener_reportes_usuario,
+    obtener_seguimientos_usuario
 )
 
 
-def login_requerido(funcion):
-    @wraps(funcion)
-    def decorada(*args, **kwargs):
-        if "id_usuario" not in session:
-            return redirect(url_for("login"))
+# ==========================================
+# CONTROL DE ACCESO Y PERMISOS
+# ==========================================
 
-        return funcion(*args, **kwargs)
+def rol_requerido(*roles_permitidos):
 
-    return decorada
+    def decorador(funcion):
 
+        @wraps(funcion)
+        def decorada(*args, **kwargs):
+
+            if "id_usuario" not in session:
+                return redirect(url_for("login"))
+
+            if session.get("rol") not in roles_permitidos:
+                abort(403)
+
+            return funcion(*args, **kwargs)
+
+        return decorada
+
+    return decorador
+
+
+# ==========================================
+# PÁGINA PRINCIPAL
+# ==========================================
 
 @app.route("/")
 def inicio():
     return render_template("inicio.html")
 
+
+# ==========================================
+# INICIAR SESIÓN
+# ==========================================
 
 @app.route("/login", methods=["GET", "POST"])
 def login():
@@ -52,13 +78,19 @@ def login():
         usuario = request.form.get("usuario", "").strip()
         contrasena = request.form.get("contrasena", "")
 
+        if not usuario or not contrasena:
+            return render_template(
+                "login.html",
+                mensaje="Ingresa tu usuario y contraseña."
+            )
+
         conexion = obtener_conexion()
 
         try:
             cursor = conexion.cursor()
 
             ejecutar_consulta(cursor, """
-                SELECT id_usuario, usuario, contrasena
+                SELECT id_usuario, usuario, contrasena, rol
                 FROM USUARIOS
                 WHERE usuario = ?
             """, (usuario,))
@@ -71,28 +103,56 @@ def login():
         if not usuario_encontrado:
             return render_template(
                 "login.html",
-                mensaje="PRUEBA: la aplicación no encontró el usuario en la base de datos."
+                mensaje="Usuario o contraseña incorrectos."
             )
 
         coincide = check_password_hash(
             usuario_encontrado[2],
             contrasena
-            )
+        )
 
         if not coincide:
             return render_template(
                 "login.html",
-                mensaje="PRUEBA: encontró el usuario, pero la contraseña no coincide."
+                mensaje="Usuario o contraseña incorrectos."
+            )
+
+        rol = usuario_encontrado[3]
+
+        if rol not in ("usuario", "personal_salud"):
+            return render_template(
+                "login.html",
+                mensaje="No se pudo validar el acceso a la cuenta."
             )
 
         session.clear()
+
         session["id_usuario"] = usuario_encontrado[0]
         session["usuario"] = usuario_encontrado[1]
+        session["rol"] = rol
+
+        if rol == "usuario":
+            return redirect(url_for("mi_espacio"))
 
         return redirect(url_for("inicio"))
 
-    return render_template("login.html")
+    mensaje = None
 
+    if request.args.get("registrado") == "si":
+        mensaje = (
+            "Tu cuenta fue creada correctamente. "
+            "Ya puedes iniciar sesión."
+        )
+
+    return render_template(
+        "login.html",
+        mensaje=mensaje
+    )
+
+
+# ==========================================
+# CERRAR SESIÓN
+# ==========================================
 
 @app.route("/logout")
 def logout():
@@ -100,25 +160,48 @@ def logout():
     return redirect(url_for("login"))
 
 
+# ==========================================
+# REGISTRO PÚBLICO DE USUARIOS
+# ==========================================
+
 @app.route("/registro", methods=["GET", "POST"])
-@login_requerido
 def registro():
+
+    if "id_usuario" in session:
+
+        if session.get("rol") == "usuario":
+            return redirect(url_for("mi_espacio"))
+
+        return redirect(url_for("inicio"))
 
     if request.method == "POST":
 
+        nombre = request.form.get("nombre", "").strip()
+        apellido = request.form.get("apellido", "").strip()
+        documento = request.form.get("documento", "").strip()
+        edad_texto = request.form.get("edad", "").strip()
+        correo = request.form.get("correo", "").strip()
+        telefono = request.form.get("telefono", "").strip()
         usuario = request.form.get("usuario", "").strip()
         contrasena = request.form.get("contrasena", "")
 
-        if not usuario or not contrasena:
+        if not all([
+            nombre,
+            apellido,
+            documento,
+            edad_texto,
+            usuario,
+            contrasena
+        ]):
             return render_template(
                 "registro.html",
-                mensaje="Completa todos los campos."
+                mensaje="Completa todos los campos obligatorios."
             )
 
         if len(usuario) < 3 or len(usuario) > 50:
             return render_template(
                 "registro.html",
-                mensaje="El nombre de usuario debe tener entre 3 y 50 caracteres."
+                mensaje="El usuario debe tener entre 3 y 50 caracteres."
             )
 
         if len(contrasena) < 8:
@@ -127,21 +210,63 @@ def registro():
                 mensaje="La contraseña debe tener al menos 8 caracteres."
             )
 
+        try:
+            edad = int(edad_texto)
+
+            if edad < 1 or edad > 120:
+                raise ValueError
+
+        except ValueError:
+            return render_template(
+                "registro.html",
+                mensaje="Ingresa una edad válida."
+            )
+
         if existe_usuario(usuario):
             return render_template(
                 "registro.html",
                 mensaje="Ese nombre de usuario ya está registrado. Elige otro."
             )
 
-        registrar_usuario(usuario, contrasena)
+        try:
+            registrar_usuario_con_paciente(
+                usuario,
+                contrasena,
+                nombre,
+                apellido,
+                documento,
+                edad,
+                correo,
+                telefono
+            )
 
-        return redirect(url_for("usuarios", creado="si"))
+        except ValueError as error:
+            return render_template(
+                "registro.html",
+                mensaje=str(error)
+            )
+
+        except Exception:
+            return render_template(
+                "registro.html",
+                mensaje=(
+                    "No fue posible completar el registro. "
+                    "Verifica los datos e intenta nuevamente."
+                )
+            )
+
+        return redirect(url_for("login", registrado="si"))
 
     return render_template("registro.html")
 
 
+# ==========================================
+# MÓDULO DE PACIENTES
+# SOLO PERSONAL DE SALUD
+# ==========================================
+
 @app.route("/pacientes", methods=["GET", "POST"])
-@login_requerido
+@rol_requerido("personal_salud")
 def pacientes():
 
     if request.method == "POST":
@@ -162,16 +287,21 @@ def pacientes():
             telefono
         )
 
-    pacientes = obtener_pacientes()
+    pacientes_registrados = obtener_pacientes()
 
     return render_template(
         "pacientes.html",
-        pacientes=pacientes
+        pacientes=pacientes_registrados
     )
 
 
+# ==========================================
+# MÓDULO DE SEGUIMIENTO
+# SOLO PERSONAL DE SALUD
+# ==========================================
+
 @app.route("/seguimiento", methods=["GET", "POST"])
-@login_requerido
+@rol_requerido("personal_salud")
 def seguimiento():
 
     mensaje = None
@@ -198,27 +328,32 @@ def seguimiento():
 
             mensaje = "Seguimiento registrado correctamente."
 
-        except ValueError:
+        except (ValueError, KeyError, TypeError):
             mensaje = (
                 "Verifica los datos del formulario "
                 "e intenta nuevamente."
             )
 
-    pacientes = obtener_pacientes()
+    pacientes_registrados = obtener_pacientes()
     personal = obtener_personal_salud()
     seguimientos = obtener_seguimientos()
 
     return render_template(
         "seguimiento.html",
-        pacientes=pacientes,
+        pacientes=pacientes_registrados,
         personal=personal,
         seguimientos=seguimientos,
         mensaje=mensaje
     )
 
 
+# ==========================================
+# REPORTES GENERALES
+# SOLO PERSONAL DE SALUD
+# ==========================================
+
 @app.route("/reportes", methods=["GET", "POST"])
-@login_requerido
+@rol_requerido("personal_salud")
 def reportes():
 
     mensaje = None
@@ -246,44 +381,39 @@ def reportes():
 
             mensaje = "Reporte registrado correctamente."
 
-        except ValueError:
+        except (ValueError, KeyError, TypeError):
             mensaje = (
                 "Verifica los datos del formulario "
                 "e intenta nuevamente."
             )
 
-    pacientes = obtener_pacientes()
+    pacientes_registrados = obtener_pacientes()
     reportes = obtener_reportes()
 
     return render_template(
         "reportes.html",
-        pacientes=pacientes,
+        pacientes=pacientes_registrados,
         reportes=reportes,
         mensaje=mensaje
     )
 
+
+# ==========================================
+# GESTIÓN DE USUARIOS
+# SOLO PERSONAL DE SALUD
+# ==========================================
+
 @app.route("/usuarios", methods=["GET", "POST"])
-@login_requerido
+@rol_requerido("personal_salud")
 def usuarios():
 
-    mensaje = (
-        "Usuario creado correctamente."
-        if request.args.get("creado") == "si"
-        else None
-    )
+    mensaje = None
 
     if request.method == "POST":
-        try:
-            id_usuario = int(request.form["id_usuario"])
-
-            if id_usuario == session.get("id_usuario"):
-                mensaje = "No puedes eliminar el usuario con el que tienes la sesión activa."
-            else:
-                eliminar_usuario(id_usuario)
-                mensaje = "Usuario eliminado correctamente."
-
-        except ValueError:
-            mensaje = "No se pudo identificar el usuario."
+        mensaje = (
+            "La eliminación directa de cuentas está deshabilitada "
+            "para proteger los registros."
+        )
 
     usuarios_registrados = obtener_usuarios()
 
@@ -291,4 +421,127 @@ def usuarios():
         "usuarios.html",
         usuarios=usuarios_registrados,
         mensaje=mensaje
+    )
+
+
+# ==========================================
+# ESPACIO PERSONAL DEL USUARIO
+# ==========================================
+
+@app.route("/mi-espacio")
+@rol_requerido("usuario")
+def mi_espacio():
+
+    id_usuario = session["id_usuario"]
+    paciente = obtener_paciente_usuario(id_usuario)
+
+    return render_template(
+        "mi_espacio.html",
+        paciente=paciente
+    )
+
+
+# ==========================================
+# PERFIL PERSONAL
+# ==========================================
+
+@app.route("/mi-perfil")
+@rol_requerido("usuario")
+def mi_perfil():
+
+    id_usuario = session["id_usuario"]
+    paciente = obtener_paciente_usuario(id_usuario)
+
+    return render_template(
+        "mi_perfil.html",
+        paciente=paciente
+    )
+
+
+# ==========================================
+# REGISTRO Y CONSULTA DE SÍNTOMAS
+# ==========================================
+
+@app.route("/mis-reportes", methods=["GET", "POST"])
+@rol_requerido("usuario")
+def mis_reportes():
+
+    id_usuario = session["id_usuario"]
+    paciente = obtener_paciente_usuario(id_usuario)
+
+    mensaje = None
+
+    if not paciente:
+        return render_template(
+            "mis_reportes.html",
+            paciente=None,
+            reportes=[],
+            mensaje="No encontramos un perfil asociado a tu cuenta."
+        )
+
+    if request.method == "POST":
+
+        try:
+            fecha = date.fromisoformat(
+                request.form.get("fecha", "")
+            )
+
+            descripcion = request.form.get(
+                "descripcion", ""
+            ).strip()
+
+            if not descripcion or len(descripcion) > 500:
+                raise ValueError
+
+            registrar_reporte_usuario(
+                id_usuario,
+                fecha,
+                descripcion
+            )
+
+            return redirect(
+                url_for("mis_reportes", registrado="si")
+            )
+
+        except (ValueError, TypeError):
+            mensaje = (
+                "Verifica la fecha y la descripción del reporte."
+            )
+
+        except Exception:
+            mensaje = (
+                "No fue posible guardar el reporte. "
+                "Intenta nuevamente."
+            )
+
+    if request.args.get("registrado") == "si":
+        mensaje = "Tu reporte se guardó correctamente."
+
+    reportes_personales = obtener_reportes_usuario(id_usuario)
+
+    return render_template(
+        "mis_reportes.html",
+        paciente=paciente,
+        reportes=reportes_personales,
+        mensaje=mensaje
+    )
+
+
+# ==========================================
+# SEGUIMIENTO PERSONAL
+# ==========================================
+
+@app.route("/mi-seguimiento")
+@rol_requerido("usuario")
+def mi_seguimiento():
+
+    id_usuario = session["id_usuario"]
+
+    seguimientos_personales = obtener_seguimientos_usuario(
+        id_usuario
+    )
+
+    return render_template(
+        "mi_seguimiento.html",
+        seguimientos=seguimientos_personales
     )

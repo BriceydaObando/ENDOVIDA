@@ -1,0 +1,145 @@
+
+{% extends "base.html" %}
+
+{% block title %}Mis reportes - ENDOVIDA{% endblock %}
+
+{% block contenido %}
+
+<section class="modulo-reportes">
+
+    <div class="titulo-modulo">
+        <span class="etiqueta-portada">MI INFORMACIÓN PERSONAL</span>
+
+        <h1>Registrar síntomas</h1>
+
+        <p>
+            Registra cómo te has sentido y describe los síntomas
+            que deseas dejar documentados.
+        </p>
+    </div>
+
+    {% if mensaje %}
+        <p class="mensaje-reporte" role="alert">{{ mensaje }}</p>
+    {% endif %}
+
+    {% if paciente %}
+
+        <section class="panel-formulario">
+
+            <h2>Nuevo reporte de síntomas</h2>
+
+            <form
+                method="POST"
+                action="{{ url_for('mis_reportes') }}"
+                class="formulario-reportes"
+            >
+
+                <div class="campo-reporte">
+
+                    <label for="fecha">Fecha del reporte:</label>
+
+                    <input
+                        type="date"
+                        id="fecha"
+                        name="fecha"
+                        required
+                    >
+
+                </div>
+
+                <div class="campo-reporte">
+
+                    <label for="descripcion">
+                        Describe los síntomas que deseas registrar:
+                    </label>
+
+                    <textarea
+                        id="descripcion"
+                        name="descripcion"
+                        rows="6"
+                        maxlength="500"
+                        placeholder="Describe cómo te has sentido, qué molestias has presentado y cualquier información que consideres importante."
+                        required
+                    ></textarea>
+
+                    <small>
+                        Máximo 500 caracteres.
+                    </small>
+
+                </div>
+
+                <button type="submit" class="boton boton-primario">
+                    Guardar reporte
+                </button>
+
+            </form>
+
+        </section>
+
+        <section class="panel-tabla">
+
+            <h2>Mis reportes registrados</h2>
+
+            <p>
+                Aquí puedes consultar los reportes que has enviado.
+            </p>
+
+            <div class="tabla-contenedor">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>ID Reporte</th>
+                            <th>Fecha</th>
+                            <th>Descripción</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for reporte in reportes %}
+
+                        <tr>
+                            <td>{{ reporte[0] }}</td>
+                            <td>{{ reporte[1] }}</td>
+                            <td>{{ reporte[3] }}</td>
+                        </tr>
+
+                        {% else %}
+
+                        <tr>
+                            <td colspan="3">
+                                Todavía no has registrado reportes.
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    {% else %}
+
+        <section class="panel-formulario">
+            <h2>Perfil no disponible</h2>
+            <p>
+                No encontramos un perfil asociado a tu cuenta.
+                Comunícate con el personal autorizado.
+            </p>
+        </section>
+
+    {% endif %}
+
+    <a href="{{ url_for('mi_espacio') }}" class="boton boton-primario">
+        Volver a mi espacio personal
+    </a>
+
+</section>
+
+{% endblock %}

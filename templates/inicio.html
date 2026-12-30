@@ -1,7 +1,7 @@
 
 {% extends "base.html" %}
 
-{% block title %}Inicio - EndoVida{% endblock %}
+{% block title %}Inicio - ENDOVIDA{% endblock %}
 
 {% block contenido %}
 
@@ -23,13 +23,32 @@
     </p>
 
     {% if session.get("id_usuario") %}
-        <a href="/pacientes" class="boton-portada">
-            Ir al sistema
-        </a>
+
+        {% if session.get("rol") == "personal_salud" %}
+
+            <a href="{{ url_for('pacientes') }}" class="boton-portada">
+                Ir al panel administrativo
+            </a>
+
+        {% elif session.get("rol") == "usuario" %}
+
+            <p>
+                Has iniciado sesión correctamente.
+                Tu espacio personal estará disponible próximamente.
+            </p>
+
+        {% endif %}
+
     {% else %}
-        <a href="/login" class="boton-portada">
+
+        <a href="{{ url_for('login') }}" class="boton-portada">
             Iniciar sesión
         </a>
+
+        <a href="{{ url_for('registro') }}" class="boton-portada">
+            Registrarse
+        </a>
+
     {% endif %}
 
 </section>

@@ -1,0 +1,76 @@
+
+{% extends "base.html" %}
+
+{% block title %}Mi seguimiento - ENDOVIDA{% endblock %}
+
+{% block contenido %}
+
+<section class="modulo-reportes">
+
+    <div class="titulo-modulo">
+        <span class="etiqueta-portada">MI INFORMACIÓN PERSONAL</span>
+
+        <h1>Mi seguimiento</h1>
+
+        <p>
+            Consulta la información de seguimiento que el personal
+            autorizado haya registrado para tu perfil.
+        </p>
+    </div>
+
+    <section class="panel-tabla">
+
+        <h2>Mis seguimientos registrados</h2>
+
+        <p>
+            Aquí puedes consultar las fechas, observaciones y estados
+            de los seguimientos asociados a tu cuenta.
+        </p>
+
+        {% if seguimientos %}
+
+            <div class="tabla-contenedor">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Fecha</th>
+                            <th>Observaciones</th>
+                            <th>Estado</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for seguimiento in seguimientos %}
+
+                        <tr>
+                            <td>{{ seguimiento[0] }}</td>
+                            <td>{{ seguimiento[1] or "Sin observaciones" }}</td>
+                            <td>{{ seguimiento[2] }}</td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+                </table>
+
+            </div>
+
+        {% else %}
+
+            <p>
+                Todavía no hay seguimientos registrados para tu perfil.
+            </p>
+
+        {% endif %}
+
+    </section>
+
+    <a href="{{ url_for('mi_espacio') }}" class="boton boton-primario">
+        Volver a mi espacio personal
+    </a>
+
+</section>
+
+{% endblock %}

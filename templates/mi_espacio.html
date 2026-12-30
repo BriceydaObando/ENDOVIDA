@@ -1,0 +1,82 @@
+
+{% extends "base.html" %}
+
+{% block title %}Mi espacio personal - ENDOVIDA{% endblock %}
+
+{% block contenido %}
+
+<section class="modulo-usuarios">
+
+    <div class="titulo-modulo">
+        <span class="etiqueta-portada">PORTAL PERSONAL</span>
+
+        <h1>Mi espacio personal</h1>
+
+        <p>
+            Bienvenida a tu espacio personal de ENDOVIDA.
+            Aquí puedes consultar tu información y registrar tus síntomas.
+        </p>
+    </div>
+
+    <section class="panel-formulario">
+
+        <h2>Hola, {{ paciente[1] if paciente else session.get("usuario") }}</h2>
+
+        <p>
+            Desde este espacio puedes registrar y consultar
+            tu información personal.
+        </p>
+
+    </section>
+
+    <div class="tarjetas-espacio-personal">
+
+        <section class="panel-formulario">
+            <h2>Mi perfil</h2>
+            <p>
+                Consulta tus datos personales y la información
+                de tu perfil.
+            </p>
+            <a href="{{ url_for('mi_perfil') }}" class="boton boton-primario">
+                Ver mi perfil
+            </a>
+        </section>
+
+        <section class="panel-formulario">
+            <h2>Registrar síntomas</h2>
+            <p>
+                Registra cómo te has sentido y describe
+                los síntomas que deseas reportar.
+            </p>
+            <a href="{{ url_for('mis_reportes') }}" class="boton boton-primario">
+                Registrar síntomas
+            </a>
+        </section>
+
+        <section class="panel-formulario">
+            <h2>Mis reportes</h2>
+            <p>
+                Consulta los reportes que has registrado
+                en ENDOVIDA.
+            </p>
+            <a href="{{ url_for('mis_reportes') }}" class="boton boton-primario">
+                Consultar mis reportes
+            </a>
+        </section>
+
+        <section class="panel-formulario">
+            <h2>Mi seguimiento</h2>
+            <p>
+                Consulta la información de seguimiento
+                que esté autorizada para ti.
+            </p>
+            <a href="{{ url_for('mi_seguimiento') }}" class="boton boton-primario">
+                Ver mi seguimiento
+            </a>
+        </section>
+
+    </div>
+
+</section>
+
+{% endblock %}

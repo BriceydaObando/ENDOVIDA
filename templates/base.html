@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>{% block title %}EndoVida{% endblock %}</title>
+    <title>{% block title %}ENDOVIDA{% endblock %}</title>
 
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
@@ -14,7 +14,7 @@
     <header class="encabezado">
         <div class="contenedor-encabezado">
 
-            <a href="/" class="marca-endovida">
+            <a href="{{ url_for('inicio') }}" class="marca-endovida">
                 <span class="marca-icono">E</span>
                 <span>
                     <strong>ENDOVIDA</strong>
@@ -24,23 +24,48 @@
 
             <nav class="menu-principal">
 
-                <a href="/">Inicio</a>
+                <a href="{{ url_for('inicio') }}">Inicio</a>
 
                 {% if session.get("id_usuario") %}
 
-                    <a href="/pacientes">Pacientes</a>
-                    <a href="/seguimiento">Seguimiento</a>
-                    <a href="/reportes">Reportes</a>
-                    <a href="/usuarios">Gestión de usuarios</a>
-                    <a href="/logout" class="enlace-sesion">Cerrar sesión</a>
+                    {% if session.get("rol") == "personal_salud" %}
+
+                        <a href="{{ url_for('pacientes') }}">Pacientes</a>
+
+                        <a href="{{ url_for('seguimiento') }}">Seguimiento</a>
+
+                        <a href="{{ url_for('reportes') }}">Reportes</a>
+
+                        <a href="{{ url_for('usuarios') }}">
+                            Gestión de usuarios
+                        </a>
+
+                    {% elif session.get("rol") == "usuario" %}
+
+                       <a href="{{ url_for('mi_espacio') }}" class="enlace-sesion">
+                            Mi espacio personal
+                        </a>
+
+                    {% endif %}
+
+                    <a href="{{ url_for('logout') }}" class="enlace-sesion">
+                        Cerrar sesión
+                    </a>
 
                 {% else %}
 
-                    <a href="/login" class="enlace-sesion">Iniciar sesión</a>
+                    <a href="{{ url_for('login') }}">
+                        Iniciar sesión
+                    </a>
+
+                    <a href="{{ url_for('registro') }}" class="enlace-sesion">
+                        Registrarse
+                    </a>
 
                 {% endif %}
 
             </nav>
+
         </div>
     </header>
 
