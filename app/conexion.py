@@ -10,39 +10,38 @@ def obtener_conexion():
 
     database_url = os.environ.get("DATABASE_URL", "").strip()
 
-    # Compatibilidad con conexión mediante DATABASE_URL.
+    # Limpiar comillas exteriores.
     database_url = database_url.strip('"').strip("'")
 
+    # Compatibilidad con una variable que incluya DATABASE_URL=.
     if database_url.startswith("DATABASE_URL="):
         database_url = database_url.split("=", 1)[1].strip()
         database_url = database_url.strip('"').strip("'")
 
-    # Detectar conexión PostgreSQL mediante URL o variables PG.
-    usa_postgresql = bool(
-        database_url or os.environ.get("PGHOST", "").strip()
-    )
+    # Conexión mediante la dirección completa de Neon.
+    if database_url:
 
-    if usa_postgresql:
         import psycopg
 
-        if database_url and not os.environ.get("PGHOST", "").strip():
-            return psycopg.connect(
-              database_url,
-              sslmode="require",
-              channel_binding="require"
-    )
+        # La dirección de Neon ya incluye los parámetros SSL.
+        # No agregarlos nuevamente como argumentos separados.
+        return psycopg.connect(database_url)
 
-        # Obtener las variables de conexión de Neon.
-        host = os.environ.get("PGHOST", "").strip()
+    # Conexión mediante variables individuales de PostgreSQL.
+    host = os.environ.get("PGHOST", "").strip()
+
+    if host:
+
+        import psycopg
+
         database = os.environ.get("PGDATABASE", "").strip()
         usuario = os.environ.get("PGUSER", "").strip()
         contrasena = os.environ.get("PGPASSWORD", "")
         puerto = os.environ.get("PGPORT", "5432").strip()
 
-        # Comprobar que no falte ningún dato.
-        if not all([host, database, usuario, contrasena, puerto]):
+        if not all([database, usuario, contrasena, puerto]):
             raise RuntimeError(
-                "Faltan variables de conexión de Neon en el archivo .env."
+                "Faltan variables de conexión de Neon."
             )
 
         try:
@@ -81,10 +80,10 @@ def ejecutar_consulta(cursor, consulta, parametros=None):
     Adapta los parámetros según el motor de base de datos.
     """
 
-    usa_postgresql = bool(
-        os.environ.get("DATABASE_URL", "").strip()
-        or os.environ.get("PGHOST", "").strip()
-    )
+    database_url = os.environ.get("DATABASE_URL", "").strip()
+    host = os.environ.get("PGHOST", "").strip()
+
+    usa_postgresql = bool(database_url or host)
 
     if usa_postgresql:
         consulta = consulta.replace("?", "%s")
